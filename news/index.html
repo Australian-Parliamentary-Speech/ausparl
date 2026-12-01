@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ausparl</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,8 +37,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="ausparl-development-version">ausparl (development version)<a class="anchor" aria-label="anchor" href="#ausparl-development-version"></a></h2>
-<ul><li>The error <code><a href="../reference/db_download.html">db_download()</a></code> gives when a download into the same place is already running is now built without variables used only inside the message template, so the package lints clean. The message itself is unchanged; a new test covers it in full.</li>
+<h2 class="pkg-version" data-toc-text="0.1.4" id="ausparl-014">ausparl 0.1.4<a class="anchor" aria-label="anchor" href="#ausparl-014"></a></h2>
+<ul><li>The database version is now named as on its Zenodo record: <code>1.0.0</code>. It is the same database (same file and checksum) that earlier releases pinned under a longer label. <code><a href="../reference/db_download.html">db_download()</a></code> and <code><a href="../reference/db_connect.html">db_connect()</a></code> recognise a copy you downloaded with an earlier release by its checksum, and move it under the new name instead of downloading it again. A copy downloaded with <code>db_download(dir = )</code> is relabelled in place.</li>
+<li>DESCRIPTION records the database file’s MD5 checksum (<code>Config/ausparl/data_md5</code>), so that check needs no network.</li>
+<li>The error <code><a href="../reference/db_download.html">db_download()</a></code> gives when a download into the same place is already running is now built without variables used only inside the message template, so the package lints clean. The message itself is unchanged; a new test covers it in full.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.3" id="ausparl-013">ausparl 0.1.3<a class="anchor" aria-label="anchor" href="#ausparl-013"></a></h2>
@@ -70,7 +72,7 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="ausparl-010">ausparl 0.1.0<a class="anchor" aria-label="anchor" href="#ausparl-010"></a></h2>
-<ul><li>First release: read-only query access to the Australian Hansard DuckDB database, with <code><a href="../reference/db_download.html">db_download()</a></code> for the pinned database version (7.0.0-20261123), table getters, speech and turn queries, full-text search, date-scoped context joins, activity summaries, <code><a href="../reference/as_corpus.html">as_corpus()</a></code> for quanteda and <code><a href="../reference/result_provenance.html">result_provenance()</a></code>.</li>
+<ul><li>First release: read-only query access to the Australian Hansard DuckDB database, with <code><a href="../reference/db_download.html">db_download()</a></code> for the pinned database version (1.0.0), table getters, speech and turn queries, full-text search, date-scoped context joins, activity summaries, <code><a href="../reference/as_corpus.html">as_corpus()</a></code> for quanteda and <code><a href="../reference/result_provenance.html">result_provenance()</a></code>.</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
