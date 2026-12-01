@@ -117,6 +117,24 @@ test_that("a live lock stops a second download and reports progress", {
   expect_true(file.exists(paste0(dest, ".lock")))
 })
 
+test_that("the live-lock error names the process, host and start time, and the progress", {
+  dir <- local_bg_env()
+  local_bg_mocks(rstudio = TRUE)
+  dest <- bg_dest(dir)
+  write_lock(dest, Sys.getpid(), host = "host-{a}")
+  writeBin(raw(40), paste0(dest, ".part"))
+  msg <- conditionMessage(expect_error(db_download(), class = "ausparl_db_error"))
+  expect_match(msg, paste0("process ", Sys.getpid(), " on host-{a}, started 2026-11-24 10:00:00"),
+               fixed = TRUE)
+  expect_match(msg, "40 B of 100 B downloaded so far.", fixed = TRUE)
+
+  writeLines(as.character(Sys.getpid()), paste0(dest, ".lock")) # only the pid is known
+  msg <- conditionMessage(expect_error(db_download(), class = "ausparl_db_error"))
+  expect_match(msg, paste0("process ", Sys.getpid(), ")"), fixed = TRUE)
+  expect_match(msg, "40 B downloaded so far.", fixed = TRUE)
+  expect_no_match(msg, "B of ", fixed = TRUE)
+})
+
 test_that("a lock from another computer is never taken as stale", {
   dir <- local_bg_env()
   local_bg_mocks(rstudio = TRUE)

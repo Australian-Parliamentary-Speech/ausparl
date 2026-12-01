@@ -1,3 +1,9 @@
+# ausparl (development version)
+
+* The error `db_download()` gives when a download into the same place is already running
+  is now built without variables used only inside the message template, so the package lints
+  clean. The message itself is unchanged; a new test covers it in full.
+
 # ausparl 0.1.3
 
 * `db_connect()` with no arguments now also finds the full database used earlier in the
