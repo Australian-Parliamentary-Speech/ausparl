@@ -72,18 +72,24 @@ check_download_lock <- function(dest, call) {
     return(invisible())
   }
   part <- paste0(dest, ".part")
-  done <- if (file.exists(part)) file.size(part) else 0
-  progress <- if (is.na(info$size)) {
-    "{format_size(done)} downloaded so far."
-  } else {
-    "{format_size(done)} of {format_size(info$size)} downloaded so far."
-  }
-  started <- if (is.na(info$started)) "" else paste0(", started ", info$started)
-  where <- if (is.na(info$host)) "" else paste0(" on ", info$host)
+  progress <- paste0(
+    format_size(if (file.exists(part)) file.size(part) else 0),
+    if (!is.na(info$size)) paste0(" of ", format_size(info$size)),
+    " downloaded so far."
+  )
+  # The process line is built here rather than in the cli template, with braces doubled so cli
+  # prints lock-file values verbatim.
+  process <- paste0(
+    "process ", info$pid,
+    if (!is.na(info$host)) paste0(" on ", info$host),
+    if (!is.na(info$started)) paste0(", started ", info$started)
+  )
   abort_db(c(
-    "A download of the database into {.file {dirname(dest)}} is already running (process
-     {info$pid}{where}{started}).",
-    "i" = progress,
+    paste0(
+      "A download of the database into {.file {dirname(dest)}} is already running (",
+      gsub("([{}])", "\\1\\1", process), ")."
+    ),
+    "i" = gsub("([{}])", "\\1\\1", progress),
     "i" = "Wait for it to finish: it installs the database at {.file {dest}}.",
     "i" = "If no download is running, delete {.file {lock}} and try again."
   ), call = call)
