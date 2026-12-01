@@ -1,5 +1,12 @@
-# ausparl (development version)
+# ausparl 0.1.4
 
+* The database version is now named as on its Zenodo record: `1.0.0`. It is the same
+  database (same file and checksum) that earlier releases pinned under a longer label.
+  `db_download()` and `db_connect()` recognise a copy you downloaded with an earlier release by
+  its checksum, and move it under the new name instead of downloading it again. A copy
+  downloaded with `db_download(dir = )` is relabelled in place.
+* DESCRIPTION records the database file's MD5 checksum (`Config/ausparl/data_md5`), so that
+  check needs no network.
 * The error `db_download()` gives when a download into the same place is already running
   is now built without variables used only inside the message template, so the package lints
   clean. The message itself is unchanged; a new test covers it in full.
@@ -47,6 +54,6 @@
 # ausparl 0.1.0
 
 * First release: read-only query access to the Australian Hansard DuckDB database, with
-  `db_download()` for the pinned database version (7.0.0-20261123), table getters, speech and
+  `db_download()` for the pinned database version (1.0.0), table getters, speech and
   turn queries, full-text search, date-scoped context joins, activity summaries,
   `as_corpus()` for quanteda and `result_provenance()`.

@@ -2,7 +2,7 @@
 # network or starts a process: the pin, the record, the transfer and the two launchers are mocked.
 # The helpers follow test-data-download.R's, repeated here so this file stands alone.
 
-bg_pin <- list(version = "0.0.0.9000", data_version = "7.0.0-20261123", record = "123")
+bg_pin <- list(version = "0.0.0.9000", data_version = "1.0.0", record = "123")
 
 local_bg_env <- function(env = parent.frame()) {
   dir <- withr::local_tempdir(.local_envir = env)
@@ -14,7 +14,7 @@ local_bg_env <- function(env = parent.frame()) {
   dir
 }
 
-bg_dest <- function(dir) file.path(dir, "R", "ausparl", "7.0.0-20261123", "hansard.duckdb")
+bg_dest <- function(dir) file.path(dir, "R", "ausparl", "1.0.0", "hansard.duckdb")
 
 # Mocks the pin and both launchers, and fails if the record or the transfer is touched.
 local_bg_mocks <- function(rstudio, env = parent.frame()) {
@@ -48,7 +48,7 @@ test_that("in RStudio, background = TRUE starts a job and returns at once", {
   expect_message(path <- db_download(background = TRUE), "Background Jobs")
   expect_identical(path, bg_dest(dir))
   expect_null(calls$detached)
-  expect_match(calls$job$name, "7.0.0-20261123")
+  expect_match(calls$job$name, "1.0.0")
 
   script <- readLines(calls$job$script)
   expect_true(any(grepl("^\\.libPaths\\(", script)))
@@ -90,7 +90,7 @@ test_that("an installed copy is reported and no background download starts", {
   dest <- bg_dest(dir)
   dir.create(dirname(dest), recursive = TRUE)
   file.copy(sample_db_path(), dest)
-  writeLines(c(unname(tools::md5sum(dest)), "7.0.0-20261123"), paste0(dest, ".verified"))
+  writeLines(c(unname(tools::md5sum(dest)), "1.0.0"), paste0(dest, ".verified"))
   expect_message(path <- db_download(background = TRUE), "already installed")
   expect_identical(path, dest)
   expect_null(calls$job)

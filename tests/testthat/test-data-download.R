@@ -2,7 +2,7 @@
 # network: the pin, the Zenodo record and the transfer are mocked, the user data directory is a
 # temp directory, and AUSPARL_DB is unset.
 
-test_pin <- list(version = "0.0.0.9000", data_version = "7.0.0-20261123", record = "123")
+test_pin <- list(version = "0.0.0.9000", data_version = "1.0.0", record = "123")
 
 # Isolates a test from AUSPARL_DB and the real user data directory; returns the temp data dir.
 local_download_env <- function(env = parent.frame()) {
@@ -25,7 +25,7 @@ fake_record <- function(key = "hansard.duckdb", md5 = "0123abcd", size = 10) {
 
 sample_md5 <- function() unname(tools::md5sum(sample_db_path()))
 
-installed_path <- function(dir) file.path(dir, "R", "ausparl", "7.0.0-20261123", "hansard.duckdb")
+installed_path <- function(dir) file.path(dir, "R", "ausparl", "1.0.0", "hansard.duckdb")
 
 # Mocks the pin, the record and a transfer that writes a copy of the sample DB.
 local_download_mocks <- function(md5 = sample_md5(), env = parent.frame()) {
@@ -73,11 +73,11 @@ test_that("T-4.12 D2: a record and transfer install the file and its marker", {
   path <- suppressMessages(db_download())
   expect_identical(path, installed_path(dir))
   expect_true(file.exists(path))
-  expect_identical(readLines(paste0(path, ".verified")), c(sample_md5(), "7.0.0-20261123"))
+  expect_identical(readLines(paste0(path, ".verified")), c(sample_md5(), "1.0.0"))
   expect_false(file.exists(paste0(path, ".part")))
   expect_identical(calls$destfile, paste0(path, ".part"))
   expect_identical(calls$url, "https://zenodo.org/api/records/123/files/hansard.duckdb/content")
-  expect_identical(cached_db_path("7.0.0-20261123"), path)
+  expect_identical(cached_db_path("1.0.0"), path)
 })
 
 test_that("T-4.12 D3: an existing partial file is resumed, not restarted", {
@@ -119,7 +119,7 @@ test_that("T-4.14 D4: an MD5 mismatch raises a db error and leaves nothing insta
   expect_false(file.exists(installed_path(dir)))
   expect_false(file.exists(paste0(installed_path(dir), ".part")))
   expect_false(file.exists(paste0(installed_path(dir), ".verified")))
-  expect_null(cached_db_path("7.0.0-20261123"))
+  expect_null(cached_db_path("1.0.0"))
 })
 
 test_that("T-4.14 D4: an unreadable download is kept, not deleted, and nothing is installed", {
@@ -155,7 +155,7 @@ test_that("T-4.12 D5: a verified copy is reused; force = TRUE downloads again", 
 
   # Without its marker an installed file does not count.
   unlink(paste0(path, ".verified"))
-  expect_null(cached_db_path("7.0.0-20261123"))
+  expect_null(cached_db_path("1.0.0"))
   expect_null(cached_db_path(NA_character_))
 })
 
@@ -179,15 +179,15 @@ test_that("T-4.12 D7: the download message names the package and data versions a
   local_download_env()
   local_download_mocks()
   msgs <- paste(capture_messages(db_download()), collapse = "")
-  expect_match(msgs, "7.0.0-20261123", fixed = TRUE)
+  expect_match(msgs, "1.0.0", fixed = TRUE)
   expect_match(msgs, "0.0.0.9000", fixed = TRUE)
   expect_match(msgs, "record 123", fixed = TRUE)
 })
 
-test_that("T-4.9 D8: the pinned data version's schema major is the supported one", {
+test_that("D8: the pin names a semantic data version and the file's md5", {
   pin <- pinned_release()
-  expect_match(pin$data_version, "^[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]{8}$")
-  expect_identical(as.integer(sub("\\..*$", "", pin$data_version)), supported_schema_major)
+  expect_match(pin$data_version, "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+  expect_match(pin$md5, "^[0-9a-f]{32}$")
   expect_identical(pin$version, as.character(utils::packageVersion("ausparl")))
 })
 
@@ -200,7 +200,7 @@ test_that("T-4.6 D9: db_connect() falls back to the verified copy after explicit
   expect_match(conditionMessage(err), "db_download()", fixed = TRUE)
 
   path <- suppressMessages(db_download())
-  expect_message(db_connect(), "7.0.0-20261123")
+  expect_message(db_connect(), "1.0.0")
   expect_identical(db_info()$path, normalizePath(path))
   expect_identical(db_info()$schema_version, "7.0.0")
 
@@ -374,7 +374,7 @@ test_that("T-4.12 D12: dir installs hansard.duckdb and its marker directly in th
   expect_identical(path, file.path(target, "hansard.duckdb"))
   expect_true(file.exists(path))
   expect_identical(unname(tools::md5sum(path)), sample_md5())
-  expect_identical(readLines(paste0(path, ".verified")), c(sample_md5(), "7.0.0-20261123"))
+  expect_identical(readLines(paste0(path, ".verified")), c(sample_md5(), "1.0.0"))
   expect_false(file.exists(paste0(path, ".part")))
   expect_identical(calls$destfile, paste0(path, ".part"))
   expect_match(msgs, "db_connect(path = ", fixed = TRUE)
@@ -385,7 +385,7 @@ test_that("T-4.12 D12: dir installs hansard.duckdb and its marker directly in th
   )
   # Nothing goes to the user data directory, and db_connect() does not look in dir.
   expect_false(file.exists(installed_path(data)))
-  expect_null(cached_db_path("7.0.0-20261123"))
+  expect_null(cached_db_path("1.0.0"))
   expect_error(db_connect(), class = "ausparl_db_error")
   db_connect(path = path)
   expect_identical(db_info()$schema_version, "7.0.0")
@@ -417,13 +417,13 @@ test_that("T-4.12 D14: a copy of another database version in dir is replaced", {
   target <- withr::local_tempdir()
   path <- file.path(target, "hansard.duckdb")
   writeLines("old", path)
-  writeLines(c("ffff", "7.0.0-20260101"), paste0(path, ".verified"))
+  writeLines(c("ffff", "0.9.0"), paste0(path, ".verified"))
 
   msgs <- capture_messages(db_download(dir = target))
   expect_match(msgs[1], "will be replaced", fixed = TRUE)
   expect_identical(calls$transfer, 1L)
   expect_identical(unname(tools::md5sum(path)), sample_md5())
-  expect_identical(readLines(paste0(path, ".verified"))[2], "7.0.0-20261123")
+  expect_identical(readLines(paste0(path, ".verified"))[2], "1.0.0")
 
   # A marker that names no version (one line) is not trusted either.
   writeLines(sample_md5(), paste0(path, ".verified"))
@@ -455,4 +455,65 @@ test_that("T-4.12 D16: a dir that cannot be created is an input error", {
     suppressMessages(db_download(dir = file.path(parent, "dataset"))),
     class = "ausparl_input_error"
   )
+})
+
+# ---- copies installed under an earlier version label -------------------------------------------
+
+# A verified copy of the sample under `<data_dir>/<label>/`, its marker naming `md5` and `label`.
+install_labelled_copy <- function(dir, label, md5 = sample_md5()) {
+  path <- file.path(dir, "R", "ausparl", label, "hansard.duckdb")
+  dir.create(dirname(path), recursive = TRUE)
+  file.copy(sample_db_path(), path)
+  writeLines(c(md5, label), paste0(path, ".verified"))
+  path
+}
+
+test_that("D18: a same-md5 copy under an earlier label is moved, relabelled and reused", {
+  dir <- local_download_env()
+  calls <- local_download_mocks()
+  pin <- c(test_pin, md5 = sample_md5())
+  local_mocked_bindings(pinned_release = function() pin)
+  old <- install_labelled_copy(dir, "0.9.0-20261123")
+
+  expect_message(path <- db_download(), "earlier name")
+  expect_identical(path, installed_path(dir))
+  expect_identical(calls$transfer, 0L)
+  expect_false(file.exists(old))
+  expect_false(dir.exists(dirname(old)))
+  expect_identical(readLines(paste0(path, ".verified")), c(sample_md5(), "1.0.0"))
+
+  # db_connect() finds a relabelled copy too.
+  unlink(dirname(path), recursive = TRUE)
+  install_labelled_copy(dir, "0.9.0-20261123")
+  expect_message(db_connect(), "earlier name")
+  expect_identical(db_info()$path, normalizePath(installed_path(dir)))
+})
+
+test_that("D19: a copy under another label with a different md5 is left alone", {
+  dir <- local_download_env()
+  pin <- c(test_pin, md5 = sample_md5())
+  local_mocked_bindings(pinned_release = function() pin)
+  old <- install_labelled_copy(dir, "0.9.0", md5 = "ffffffffffffffffffffffffffffffff")
+  expect_null(cached_db_path("1.0.0", sample_md5()))
+  expect_true(file.exists(old))
+  expect_null(cached_db_path("1.0.0", NA_character_))
+})
+
+test_that("D20: in dir, a same-md5 copy with another label is relabelled and reused", {
+  local_download_env()
+  calls <- local_download_mocks()
+  pin <- c(test_pin, md5 = sample_md5())
+  local_mocked_bindings(pinned_release = function() pin)
+  target <- withr::local_tempdir()
+  path <- file.path(target, "hansard.duckdb")
+  file.copy(sample_db_path(), path)
+  writeLines(c(sample_md5(), "0.9.0-20261123"), paste0(path, ".verified"))
+
+  expect_message(db_download(dir = target), "already installed")
+  expect_identical(calls$transfer, 0L)
+  expect_identical(readLines(paste0(path, ".verified")), c(sample_md5(), "1.0.0"))
+
+  writeLines(c("ffffffffffffffffffffffffffffffff", "0.9.0"), paste0(path, ".verified"))
+  suppressMessages(db_download(dir = target))
+  expect_identical(calls$transfer, 1L)
 })

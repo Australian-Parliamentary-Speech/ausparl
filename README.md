@@ -161,10 +161,11 @@ version.
 
 | ausparl | Package DOI | Database version | Database DOI |
 |---|---|---|---|
-| 0.1.3 | [10.5281/zenodo.24515972](https://doi.org/10.5281/zenodo.24515972) | 7.0.0-20261123 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
-| 0.1.2 | [10.5281/zenodo.24493556](https://doi.org/10.5281/zenodo.24493556) | 7.0.0-20261123 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
-| 0.1.1 | [10.5281/zenodo.24491242](https://doi.org/10.5281/zenodo.24491242) | 7.0.0-20261123 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
-| 0.1.0 | none | 7.0.0-20261123 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
+| 0.1.4 | pending | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
+| 0.1.3 | [10.5281/zenodo.24515972](https://doi.org/10.5281/zenodo.24515972) | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
+| 0.1.2 | [10.5281/zenodo.24493556](https://doi.org/10.5281/zenodo.24493556) | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
+| 0.1.1 | [10.5281/zenodo.24491242](https://doi.org/10.5281/zenodo.24491242) | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
+| 0.1.0 | none | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
 
 Each release from 0.1.1 is archived on Zenodo with its own DOI.
 [10.5281/zenodo.24491241](https://doi.org/10.5281/zenodo.24491241) covers all versions and always resolves to the latest.
@@ -180,8 +181,8 @@ If you use ausparl, please cite the version you used, and the database version i
 For this release:
 
 > Leslie, P., Taflaga, M., Benoit, K., Alexander, R., Dowding, K. and Zhu, G. (2026).
-> ausparl: Query the Australian Parliamentary Hansard Database. R package version 0.1.3.
-> <https://doi.org/10.5281/zenodo.24515972>. Using Hansard database version 7.0.0-20261123
+> ausparl: Query the Australian Parliamentary Hansard Database. R package version 0.1.4.
+> <https://doi.org/10.5281/zenodo.24491241>. Using Hansard database version 1.0.0
 > (<https://doi.org/10.5281/zenodo.24452577>).
 
 In R, `citation("ausparl")` gives the same citation for the version you have installed, with

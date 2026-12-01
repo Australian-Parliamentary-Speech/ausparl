@@ -100,9 +100,9 @@ db_download <- function(force = FALSE, dir = NULL, background = FALSE) {
   }
 
   installed <- if (is.null(dir)) {
-    cached_db_path(pin$data_version)
+    cached_db_path(pin$data_version, pin_md5(pin))
   } else {
-    dir_db_path(dir, pin$data_version)
+    dir_db_path(dir, pin$data_version, pin_md5(pin))
   }
   if (!force && !is.null(installed)) {
     cli::cli_inform(c(
@@ -176,7 +176,10 @@ db_download <- function(force = FALSE, dir = NULL, background = FALSE) {
 
 # The release pin from DESCRIPTION. Fields that are absent come back as NA.
 pinned_release <- function() {
-  fields <- c("Version", "Config/ausparl/data_version", "Config/ausparl/zenodo_record")
+  fields <- c(
+    "Version", "Config/ausparl/data_version", "Config/ausparl/zenodo_record",
+    "Config/ausparl/data_md5"
+  )
   desc <- utils::packageDescription("ausparl", fields = fields)
   value <- function(field) {
     x <- trimws(as.character(desc[[field]]))
@@ -185,8 +188,21 @@ pinned_release <- function() {
   list(
     version = value("Version"),
     data_version = value("Config/ausparl/data_version"),
-    record = value("Config/ausparl/zenodo_record")
+    record = value("Config/ausparl/zenodo_record"),
+    md5 = tolower(value("Config/ausparl/data_md5"))
   )
+}
+
+# The md5 a pin names, or NA (absent from the pin, as in an older test pin).
+pin_md5 <- function(pin) {
+  md5 <- pin$md5
+  if (is.null(md5) || length(md5) != 1 || is.na(md5) || !nzchar(md5)) NA_character_ else md5
+}
+
+# The md5 on the first line of a verified marker, or NA.
+marker_md5 <- function(marker) {
+  first <- tryCatch(readLines(marker, n = 1, warn = FALSE), error = function(e) character())
+  if (length(first) == 1) tolower(trimws(first)) else NA_character_
 }
 
 data_dir <- function() {
@@ -194,13 +210,50 @@ data_dir <- function() {
 }
 
 # The installed copy of `data_version`, or NULL. A copy counts only once its verified marker
-# exists; it is not hashed again.
-cached_db_path <- function(data_version = pinned_release()$data_version) {
+# exists; it is not hashed again. A verified copy of the same file (same md5 in its marker) kept
+# under another version label in the data directory is moved under `data_version` and used.
+cached_db_path <- function(data_version = pinned_release()$data_version,
+                           md5 = pin_md5(pinned_release())) {
   if (is.na(data_version)) {
     return(NULL)
   }
   path <- file.path(data_dir(), data_version, db_file_name)
-  if (file.exists(path) && file.exists(paste0(path, ".verified"))) path else NULL
+  if (file.exists(path) && file.exists(paste0(path, ".verified"))) {
+    return(path)
+  }
+  if (is.na(md5)) {
+    return(NULL)
+  }
+  adopt_relabelled_copy(path, data_version, md5)
+}
+
+# Finds a verified copy whose marker md5 is `md5` in another directory of the data directory,
+# moves it (file and marker) to `path` and relabels its marker. Returns the path in use, or NULL.
+adopt_relabelled_copy <- function(path, data_version, md5) {
+  others <- setdiff(list.dirs(data_dir(), recursive = FALSE), dirname(path))
+  for (old_dir in others) {
+    old <- file.path(old_dir, db_file_name)
+    old_marker <- paste0(old, ".verified")
+    if (!file.exists(old) || !file.exists(old_marker) || !identical(marker_md5(old_marker), md5)) {
+      next
+    }
+    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+    moved <- !file.exists(path) && suppressWarnings(file.rename(old, path))
+    if (!moved) {
+      return(old)
+    }
+    writeLines(c(md5, data_version), paste0(path, ".verified"))
+    unlink(old_marker)
+    if (length(list.files(old_dir, all.files = TRUE, no.. = TRUE)) == 0) {
+      unlink(old_dir, recursive = TRUE)
+    }
+    cli::cli_inform(c(
+      "i" = "Found database {.val {data_version}} installed under its earlier name
+             {.val {basename(old_dir)}}; moved it to {.file {path}}."
+    ))
+    return(path)
+  }
+  NULL
 }
 
 # How to open a newly installed copy, as a cli message: db_connect() finds one in the user data
@@ -215,14 +268,20 @@ connect_hint <- function(dir, dest) {
 }
 
 # The verified copy of `data_version` installed directly in `dir`, or NULL. Its marker must name
-# that version on its second line, so a copy of another version is not reused.
-dir_db_path <- function(dir, data_version) {
+# that version on its second line, so a copy of another version is not reused; a marker with
+# another label but the pinned md5 is the same file, and is relabelled.
+dir_db_path <- function(dir, data_version, md5 = pin_md5(pinned_release())) {
   path <- file.path(dir, db_file_name)
   marker <- paste0(path, ".verified")
   if (!file.exists(path) || !file.exists(marker)) {
     return(NULL)
   }
-  if (!identical(readLines(marker, warn = FALSE)[2], data_version)) {
+  label <- readLines(marker, warn = FALSE)[2]
+  if (!identical(label, data_version) && !is.na(md5) && identical(marker_md5(marker), md5)) {
+    writeLines(c(md5, data_version), marker)
+    return(path)
+  }
+  if (!identical(label, data_version)) {
     cli::cli_inform(c(
       "i" = "{.file {path}} is not database {.val {data_version}}; it will be replaced."
     ))
