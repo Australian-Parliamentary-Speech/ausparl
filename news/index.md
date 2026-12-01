@@ -1,5 +1,14 @@
 # Changelog
 
+## ausparl (development version)
+
+- The error
+  [`db_download()`](https://australian-parliamentary-speech.github.io/ausparl/reference/db_download.md)
+  gives when a download into the same place is already running is now
+  built without variables used only inside the message template, so the
+  package lints clean. The message itself is unchanged; a new test
+  covers it in full.
+
 ## ausparl 0.1.3
 
 - [`db_connect()`](https://australian-parliamentary-speech.github.io/ausparl/reference/db_connect.md)
