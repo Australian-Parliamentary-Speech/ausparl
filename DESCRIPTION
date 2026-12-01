@@ -1,6 +1,6 @@
 Package: ausparl
 Title: Query the Australian Parliamentary Hansard Database
-Version: 0.1.3
+Version: 0.1.4
 Authors@R: c(
     person("Pat", "Leslie", email = "patrick.leslie@anu.edu.au", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-9218-8981")),
@@ -45,6 +45,7 @@ Suggests:
     withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-Config/ausparl/data_version: 7.0.0-20261123
+Config/ausparl/data_version: 1.0.0
 Config/ausparl/zenodo_record: 24452577
+Config/ausparl/data_md5: 865c71ac62c09f2885edfbca45dd072d
 Config/roxygen2/version: 8.1.1
