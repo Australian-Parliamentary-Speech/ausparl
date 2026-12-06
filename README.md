@@ -4,6 +4,10 @@
 
 Query the Australian Hansard database from R.
 
+> **Acknowledgement.** The Australian Hansard Database that ausparl reads was first built by the
+> [HASS Digital Research Hub (HDRH)](https://hdrh.anu.edu.au), Australian National University.
+> We gratefully acknowledge the Hub's work and support.
+
 ## Overview
 
 ausparl gives basic, reproducible access to the Australian Parliamentary Hansard, the record
