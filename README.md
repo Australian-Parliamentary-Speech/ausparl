@@ -54,6 +54,10 @@ db_download()
 db_connect()
 ```
 
+**Faster from far away.** `db_download()` fetches the file over 8 connections at once, which
+is much faster than one from outside Europe (Zenodo is in Geneva). Use `connections` to change
+the number, for example `db_download(connections = 4)` on a network that limits connections.
+
 **Keep working while it downloads.** `db_download(background = TRUE)` runs the download in the
 background: as a job in RStudio's Background Jobs pane, or elsewhere in a separate R process
 that keeps going if you close R. Connect once it has finished.

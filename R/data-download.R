@@ -12,6 +12,13 @@ db_file_name <- "hansard.duckdb"
 #' stopped when you call `db_download()` again with the same arguments. The file is installed
 #' only once its MD5 checksum matches the one Zenodo lists.
 #'
+#' **Several connections at once.** Zenodo is in Geneva, and far from Europe one connection is
+#' limited by the distance rather than by your bandwidth. `db_download()` therefore fetches the
+#' file as several pieces at once, over 8 connections by default (`connections`). In tests from
+#' Canberra this was 2 to 14 times faster than one connection. The pieces are written into one
+#' file, so no extra disk space is needed, and an interrupted download still resumes. If your
+#' network limits connections, use fewer; `connections = 1` downloads as earlier versions did.
+#'
 #' **Where it goes.** By default the database is installed in the ausparl user data directory
 #' (`tools::R_user_dir("ausparl", "data")`; set the `R_USER_DATA_DIR` environment variable to
 #' move it), and [db_connect()] with no arguments then opens it, unless you pass `path`,
@@ -49,6 +56,8 @@ db_file_name <- "hansard.duckdb"
 #'   uses the ausparl user data directory.
 #' @param background If `TRUE`, run the download in the background (an RStudio background job,
 #'   or a separate R process) and return straight away. See the section "In the background".
+#' @param connections The number of connections to download over at once, from 1 to 32. The
+#'   default is 8, or `getOption("ausparl.download_connections")` when set.
 #' @return The path of the installed database file, invisibly. With `background = TRUE`, the
 #'   path it will be installed at, returned before the download finishes.
 #' @seealso [db_connect()], [db_info()]
@@ -68,8 +77,10 @@ db_file_name <- "hansard.duckdb"
 #' # In the background, so you can keep working; connect once it has finished.
 #' db_download(background = TRUE)
 #' }
-db_download <- function(force = FALSE, dir = NULL, background = FALSE) {
+db_download <- function(force = FALSE, dir = NULL, background = FALSE,
+                        connections = getOption("ausparl.download_connections", 8L)) {
   call <- rlang::current_env()
+  connections <- check_connections(connections, call)
   if (!is.null(dir) && (!rlang::is_string(dir) || !nzchar(dir))) {
     abort_input(c(
       "{.arg dir} must be a single directory path, or {.code NULL} for the user data
@@ -118,15 +129,16 @@ db_download <- function(force = FALSE, dir = NULL, background = FALSE) {
 
   if (background) {
     make_target_dir(target, call = call)
-    return(start_background_download(force, dir, pin, dest, call = call))
+    return(start_background_download(force, dir, pin, dest, connections, call = call))
   }
 
   file <- record_db_file(zenodo_record_json(pin$record, call = call), pin, call = call)
   cli::cli_inform(c(
     "i" = "ausparl {pin$version} uses database {.val {pin$data_version}} (Zenodo record
            {pin$record}).",
-    "i" = "Downloading {.file {file$key}} ({format_size(file$size)}). If it is interrupted,
-           run {.code db_download()} again with the same arguments to resume."
+    "i" = "Downloading {.file {file$key}} ({format_size(file$size)}) over {connections}
+           connection{?s}. If it is interrupted, run {.code db_download()} again with the same
+           arguments to resume."
   ))
 
   make_target_dir(target, call = call)
@@ -134,7 +146,7 @@ db_download <- function(force = FALSE, dir = NULL, background = FALSE) {
   on.exit(release_download_lock(dest), add = TRUE)
   part <- paste0(dest, ".part")
   marker <- paste0(dest, ".verified")
-  download_file(file$url, part, call = call)
+  download_file(file$url, part, size = file$size, connections = connections, call = call)
 
   cli::cli_inform(c("i" = "Checking the download's checksum; this takes about a minute."))
   md5 <- file_md5(part)
@@ -148,7 +160,7 @@ db_download <- function(force = FALSE, dir = NULL, background = FALSE) {
     ), call = call)
   }
   if (!identical(tolower(md5), file$md5)) {
-    unlink(part)
+    unlink(c(part, ranges_path(part)))
     abort_db(c(
       "The downloaded file failed its checksum and was deleted.",
       "x" = "Expected MD5 {.val {file$md5}}, got {.val {md5}}.",
@@ -342,9 +354,11 @@ record_db_file <- function(json, pin, call) {
   )
 }
 
-# Downloads `url` into `destfile`, resuming a partial file. A failed transfer keeps the partial
-# file so the next call resumes it.
-download_file <- function(url, destfile, call = rlang::caller_env()) {
+# Downloads `url` into `destfile` over one connection, resuming a partial file. A failed
+# transfer keeps the partial file so the next call resumes it. `download_file()`
+# (data-download-parallel.R) uses this for small files and for a partial file from an earlier
+# ausparl.
+download_file_single <- function(url, destfile, call = rlang::caller_env()) {
   fail <- function(detail) {
     abort_db(c(
       "The database download did not finish.",

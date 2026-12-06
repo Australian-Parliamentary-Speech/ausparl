@@ -22,7 +22,7 @@ local_bg_mocks <- function(rstudio, env = parent.frame()) {
   local_mocked_bindings(
     pinned_release = function() bg_pin,
     zenodo_record_json = function(record, call) stop("the record must not be fetched"),
-    download_file = function(url, destfile, call) stop("nothing must be downloaded"),
+    download_file = function(url, destfile, ...) stop("nothing must be downloaded"),
     rstudio_jobs_available = function() rstudio,
     run_rstudio_job = function(script, name) {
       calls$job <- list(script = script, name = name)
@@ -54,7 +54,7 @@ test_that("in RStudio, background = TRUE starts a job and returns at once", {
   expect_true(any(grepl("^\\.libPaths\\(", script)))
   expect_true(any(grepl("R_USER_DATA_DIR", script, fixed = TRUE)))
   expect_true(any(grepl("options(ausparl.download_progress = TRUE)", script, fixed = TRUE)))
-  expect_identical(utils::tail(script, 1), "ausparl::db_download(force = FALSE)")
+  expect_identical(utils::tail(script, 1), "ausparl::db_download(force = FALSE, connections = 8L)")
   # The target directory is created up front, so a bad path fails here, not in the job.
   expect_true(dir.exists(dirname(bg_dest(dir))))
 })
@@ -79,7 +79,7 @@ test_that("dir and force reach the background script, with dir made absolute", {
   expected <- normalizePath(file.path(project, "dataset"), mustWork = FALSE)
   expect_identical(
     call_line,
-    paste0("ausparl::db_download(force = TRUE, dir = ", deparse(expected), ")")
+    paste0("ausparl::db_download(force = TRUE, dir = ", deparse(expected), ", connections = 8L)")
   )
   expect_message(db_download(dir = "dataset", background = TRUE), "db_connect\\(path = ")
 })
@@ -170,7 +170,7 @@ test_that("a foreground download holds the lock while it runs and releases it af
         links = list(self = "https://example.org/hansard.duckdb")
       )))
     },
-    download_file = function(url, destfile, call) {
+    download_file = function(url, destfile, ...) {
       seen$lock <- read_download_lock(paste0(dest, ".lock"))
       file.copy(sample_db_path(), destfile, overwrite = TRUE)
     }
@@ -192,7 +192,7 @@ test_that("the lock is released when the download fails", {
         links = list(self = "https://example.org/hansard.duckdb")
       )))
     },
-    download_file = function(url, destfile, call) writeBin(raw(10), destfile)
+    download_file = function(url, destfile, ...) writeBin(raw(10), destfile)
   )
   expect_error(suppressMessages(db_download()), class = "ausparl_db_error")
   expect_false(file.exists(paste0(dest, ".lock")))

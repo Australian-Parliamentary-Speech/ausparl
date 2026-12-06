@@ -1,3 +1,14 @@
+# ausparl (development version)
+
+* `db_download()` downloads the database over several connections at once, 8 by default, set
+  with the new `connections` argument or `options(ausparl.download_connections = )`. Zenodo is
+  in Geneva, and far from Europe one connection is limited by the distance rather than by your
+  bandwidth. In tests from Canberra this was 2 to 14 times faster than one connection. The
+  pieces are written into the one partial file, so no extra disk space is needed; a
+  `hansard.duckdb.part.ranges` file beside it records each piece's progress, so an interrupted
+  download still resumes. A partial download from an earlier ausparl is finished over one
+  connection. The checksum check, the lock and background downloads are unchanged (#15).
+
 # ausparl 0.1.4
 
 * The database version is now named as on its Zenodo record: `1.0.0`. It is the same
