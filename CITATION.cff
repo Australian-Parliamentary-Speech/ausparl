@@ -42,7 +42,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24491242
     description: ausparl 0.1.1
-version: 0.1.4
+version: 0.2.0
 date-released: "2026-12-01"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/Australian-Parliamentary-Speech/ausparl"
@@ -56,8 +56,8 @@ keywords:
 references:
   - type: dataset
     title: "Australian Parliament Hansard Database"
-    version: 1.0.0
-    doi: 10.5281/zenodo.24452577
+    version: "1.22"
+    doi: 10.5281/zenodo.24906063
     authors:
       - family-names: Leslie
         given-names: Pat
