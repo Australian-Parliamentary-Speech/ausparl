@@ -36,9 +36,10 @@ only once its MD5 checksum matches the one Zenodo lists.
 \details{
 \strong{Several connections at once.} Zenodo is in Geneva, and far from Europe one connection is
 limited by the distance rather than by your bandwidth. \code{db_download()} therefore fetches the
-file as several pieces at once, over 8 connections by default (\code{connections}). In tests from
-Canberra this was 2 to 14 times faster than one connection. The pieces are written into one
-file, so no extra disk space is needed, and an interrupted download still resumes. If your
+file as several pieces at once, over 8 connections by default (\code{connections}). From Canberra
+the whole database took 36 minutes this way (4.4 MB/s), against about 5 hours over one
+connection (0.5 MB/s). The pieces are written into one file, so no extra disk space is
+needed, and an interrupted download still resumes. If your
 network limits connections, use fewer; \code{connections = 1} downloads as earlier versions did.
 
 \strong{Where it goes.} By default the database is installed in the ausparl user data directory

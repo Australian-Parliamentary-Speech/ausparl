@@ -3,7 +3,8 @@
 * `db_download()` downloads the database over several connections at once, 8 by default, set
   with the new `connections` argument or `options(ausparl.download_connections = )`. Zenodo is
   in Geneva, and far from Europe one connection is limited by the distance rather than by your
-  bandwidth. In tests from Canberra this was 2 to 14 times faster than one connection. The
+  bandwidth. From Canberra the whole 9.4 GB database took 36 minutes over 8 connections
+  (4.4 MB/s, MD5 check included), against about 5 hours over one connection (0.5 MB/s). The
   pieces are written into the one partial file, so no extra disk space is needed; a
   `hansard.duckdb.part.ranges` file beside it records each piece's progress, so an interrupted
   download still resumes. A partial download from an earlier ausparl is finished over one
