@@ -73,7 +73,7 @@ check_download_lock <- function(dest, call) {
   }
   part <- paste0(dest, ".part")
   progress <- paste0(
-    format_size(if (file.exists(part)) file.size(part) else 0),
+    format_size(downloaded_bytes(part)),
     if (!is.na(info$size)) paste0(" of ", format_size(info$size)),
     " downloaded so far."
   )
@@ -97,13 +97,14 @@ check_download_lock <- function(dest, call) {
 
 # ---- background download --------------------------------------------------------------------
 
-start_background_download <- function(force, dir, pin, dest, call) {
+start_background_download <- function(force, dir, pin, dest, connections = default_connections(),
+                                      call) {
   dir <- if (is.null(dir)) NULL else normalizePath(dir, mustWork = FALSE)
   name <- paste("ausparl: download database", pin$data_version)
   next_step <- "When it has finished, connect with {.code {connect_call(dir, dest)}}."
 
   if (rstudio_jobs_available()) {
-    script <- write_background_script(force, dir, progress = TRUE)
+    script <- write_background_script(force, dir, progress = TRUE, connections = connections)
     run_rstudio_job(script, name)
     cli::cli_inform(c(
       "v" = "Downloading database {.val {pin$data_version}} in an RStudio background job.",
@@ -111,7 +112,7 @@ start_background_download <- function(force, dir, pin, dest, call) {
       "i" = next_step
     ))
   } else {
-    script <- write_background_script(force, dir, progress = FALSE)
+    script <- write_background_script(force, dir, progress = FALSE, connections = connections)
     log <- file.path(dirname(script), "download.log")
     run_detached(script, log)
     cli::cli_inform(c(
@@ -131,14 +132,15 @@ connect_call <- function(dir, dest) {
 
 # The script runs db_download() in a fresh R process with this session's library paths, so it
 # finds the same ausparl, and this session's R_USER_DATA_DIR, so it installs in the same place.
-write_background_script <- function(force, dir, progress) {
+write_background_script <- function(force, dir, progress, connections = default_connections()) {
   folder <- tools::R_user_dir("ausparl", "cache")
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   script <- file.path(folder, "download.R")
   data_dir_env <- Sys.getenv("R_USER_DATA_DIR")
   args <- c(
     paste0("force = ", deparse(force)),
-    if (!is.null(dir)) paste0("dir = ", deparse(dir))
+    if (!is.null(dir)) paste0("dir = ", deparse(dir)),
+    paste0("connections = ", deparse(as.integer(connections)))
   )
   writeLines(c(
     paste0(

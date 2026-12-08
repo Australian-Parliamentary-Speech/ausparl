@@ -38,7 +38,7 @@ local_download_mocks <- function(md5 = sample_md5(), env = parent.frame()) {
       calls$api <- calls$api + 1L
       fake_record(md5 = toupper(md5), size = file.size(sample_db_path()))
     },
-    download_file = function(url, destfile, call) {
+    download_file = function(url, destfile, ...) {
       calls$transfer <- calls$transfer + 1L
       calls$url <- url
       calls$destfile <- destfile
