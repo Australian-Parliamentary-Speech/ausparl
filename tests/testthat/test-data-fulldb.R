@@ -23,7 +23,7 @@ test_that("T-4.15 C9: db_connect() opens the full database at schema 7 and repor
 
   info <- db_info()
   expect_match(info$schema_version, "^7\\.")
-  expect_equal(info$n_actions, 6510255)
+  expect_equal(info$n_actions, 6520726)
   expect_identical(info$path, normalizePath(full))
   sittings <- db_tbl("sittings") |> dplyr::count() |> dplyr::collect()
   expect_gt(sittings$n, 15000)

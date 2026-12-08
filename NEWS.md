@@ -18,6 +18,10 @@
   (concept doi:10.5281/zenodo.24906062). Version 1.0.0 stays at doi:10.5281/zenodo.24452577 (#17).
 * The README acknowledges the HASS Digital Research Hub (HDRH), Australian National University,
   which first built the database.
+* The bundled sample database (`db_connect(sample = TRUE)`) is rebuilt from database 1.22
+  (schema 7.0.1). It still has eight sitting days, one per chamber and XML era; the House day
+  of the v2.2 era is now 20 January 2026 (was 29 February 2024). It has 1,461 actions and 307
+  members (#19).
 * `db_download()` downloads the database over several connections at once, 8 by default, set
   with the new `connections` argument or `options(ausparl.download_connections = )`. Zenodo is
   in Geneva, and far from Europe one connection is limited by the distance rather than by your

@@ -127,18 +127,18 @@ test_that("T-4.6 C5: db_info() reports the version under either builder column n
   info <- db_info()
   expect_s3_class(info, "tbl_df")
   expect_identical(nrow(info), 1L)
-  expect_identical(info$schema_version, "7.0.0")
-  expect_identical(info$builder_version, "0.0.0.9000")
+  expect_identical(info$schema_version, "7.0.1")
+  expect_identical(info$builder_version, "1.2.0")
   expect_identical(info$n_sittings, 8L)
-  expect_identical(info$n_actions, 1488L)
-  expect_identical(info$n_members, 303L)
+  expect_identical(info$n_actions, 1461L)
+  expect_identical(info$n_members, 307L)
   expect_type(info$fts_available, "logical")
 
   renamed <- local_sample_copy(
     "ALTER TABLE schema_version RENAME COLUMN ausparl_version TO pipeline_version"
   )
   db_connect(path = renamed)
-  expect_identical(db_info()$builder_version, "0.0.0.9000")
+  expect_identical(db_info()$builder_version, "1.2.0")
 })
 
 test_that("T-4.1 C6: db_tbl() returns lazy tables for tables, views and FTS tables", {
@@ -153,7 +153,7 @@ test_that("T-4.1 C6: db_tbl() returns lazy tables for tables, views and FTS tabl
   expect_gt(speech$n, 0)
 
   docs <- db_tbl("fts_main_actions.docs") |> dplyr::count() |> dplyr::collect()
-  expect_equal(docs$n, 1488)
+  expect_equal(docs$n, 1461)
 })
 
 test_that("T-4.6 C6: db_tbl() rejects unknown or malformed names", {

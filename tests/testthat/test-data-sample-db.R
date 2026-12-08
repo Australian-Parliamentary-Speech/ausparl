@@ -1,8 +1,8 @@
 q <- function(con, sql) DBI::dbGetQuery(con, sql)
 
-test_that("T-4.21 S1: sample opens read-only at schema 7.0.0", {
+test_that("T-4.21 S1: sample opens read-only at schema 7.0.1", {
   con <- local_sample_con()
-  expect_identical(q(con, "SELECT schema_version FROM schema_version")$schema_version, "7.0.0")
+  expect_identical(q(con, "SELECT schema_version FROM schema_version")$schema_version, "7.0.1")
   expect_error(DBI::dbExecute(con, "CREATE TABLE scratch (x INT)"))
 })
 
@@ -40,8 +40,8 @@ test_that("T-4.21 S5: known row counts", {
   con <- local_sample_con()
   n <- function(tbl) q(con, paste("SELECT count(*) AS n FROM", tbl))$n
   expect_equal(n("sittings"), 8)
-  expect_equal(n("actions"), 1488)
-  expect_equal(n("members"), 303)
+  expect_equal(n("actions"), 1461)
+  expect_equal(n("members"), 307)
   # Trimmed reference tables hold only PHIDs that appear in the sample's turns, as speaker or
   # as presiding officer; every presiding officer named on a turn is kept.
   keep <- "(SELECT PHID FROM actions WHERE PHID IS NOT NULL

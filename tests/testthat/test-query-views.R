@@ -272,11 +272,11 @@ test_that("T-4.18 V6: include_text adds or omits content; the text threshold app
 
   withr::local_options(ausparl.max_rows_text = 10, ausparl.max_rows = 1e6)
   expect_error(get_sitting_timeline(), class = "ausparl_input_error")
-  expect_identical(nrow(get_sitting_timeline(include_text = FALSE)), 1488L)
-  expect_identical(nrow(get_sitting_timeline(columns = "action_id")), 1488L)
+  expect_identical(nrow(get_sitting_timeline(include_text = FALSE)), 1461L)
+  expect_identical(nrow(get_sitting_timeline(columns = "action_id")), 1461L)
   expect_identical(nrow(get_sitting_timeline(limit = 10)), 10L)
   # Interjections carry no content, so only the plain threshold applies.
-  expect_identical(nrow(get_interjections()), 146L)
+  expect_identical(nrow(get_interjections()), 161L)
 })
 
 # ---- V7 grain -----------------------------------------------------------------------------------
@@ -364,7 +364,7 @@ test_that("T-4.1 V12: unfiltered speech turns equal direct SQL; tibble or lazy a
   got <- get_speech_turns()
   expect_s3_class(got, "tbl_df")
   expect_identical(names(got), c(turn_cols, "content"))
-  expect_identical(nrow(got), 967L)
+  expect_identical(nrow(got), 1018L)
   expect_equal(as.data.frame(got), DBI::dbGetQuery(db_con(), turn_sql(content = TRUE)))
 
   lazy <- get_speech_turns(collect = FALSE)
@@ -471,9 +471,9 @@ test_that("V14: has_quote and is_quote equal values computed by hand from action
   # The sample must keep quote-only and mixed turns, so a rebuild that loses them fails here.
   mixed <- unname(any_quote[got_key]) & !got$is_quote
   expect_identical(sum(got$is_quote), 12L)
-  expect_identical(sum(mixed), 7L)
+  expect_identical(sum(mixed), 6L)
   expect_true(all(got$has_quote[got$is_quote]))
-  expect_identical(nrow(dplyr::filter(got, !.data$is_quote)), 955L)
+  expect_identical(nrow(dplyr::filter(got, !.data$is_quote)), 1006L)
 })
 
 test_that("T-4.18 V15: include_text adds or omits content; the text threshold applies", {
@@ -487,8 +487,8 @@ test_that("T-4.18 V15: include_text adds or omits content; the text threshold ap
 
   withr::local_options(ausparl.max_rows_text = 10, ausparl.max_rows = 1e6)
   expect_error(get_speech_turns(), class = "ausparl_input_error")
-  expect_identical(nrow(get_speech_turns(include_text = FALSE)), 967L)
-  expect_identical(nrow(get_speech_turns(columns = "turn_no")), 967L)
+  expect_identical(nrow(get_speech_turns(include_text = FALSE)), 1018L)
+  expect_identical(nrow(get_speech_turns(columns = "turn_no")), 1018L)
   expect_identical(nrow(get_speech_turns(limit = 10)), 10L)
 })
 

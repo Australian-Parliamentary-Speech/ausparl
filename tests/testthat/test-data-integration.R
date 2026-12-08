@@ -17,7 +17,7 @@ test_that("T-4.6 data integration: connect -> version check -> info -> query -> 
   expect_error(DBI::dbExecute(con, "CREATE TABLE scratch (x INT)"))
 
   info <- db_info()
-  expect_identical(info$schema_version, "7.0.0")
+  expect_identical(info$schema_version, "7.0.1")
   expect_identical(info$n_sittings, 8L)
 
   speeches <- db_tbl("v_speech") |>
@@ -86,7 +86,7 @@ test_that("T-4.12 data integration: download -> connect with no arguments -> que
   expect_error(DBI::dbExecute(con, "CREATE TABLE scratch (x INT)"))
   info <- db_info()
   expect_identical(info$path, normalizePath(installed))
-  expect_identical(info$schema_version, "7.0.0")
+  expect_identical(info$schema_version, "7.0.1")
   expect_gt(dplyr::collect(dplyr::count(db_tbl("sittings")))$n, 0)
   db_disconnect()
 
