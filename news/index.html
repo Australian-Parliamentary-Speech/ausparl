@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ausparl</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,8 +37,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="ausparl-development-version">ausparl (development version)<a class="anchor" aria-label="anchor" href="#ausparl-development-version"></a></h2>
-<ul><li>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="ausparl-020">ausparl 0.2.0<a class="anchor" aria-label="anchor" href="#ausparl-020"></a></h2>
+<ul><li>ausparl now uses database version 1.22 (<a href="doi:10.5281/zenodo.24906063" class="uri">doi:10.5281/zenodo.24906063</a>), built from Hansard CSV 1.22 with ausparlbuild 1.2.0 (schema 7.0.1). <code><a href="../reference/db_download.html">db_download()</a></code> installs it beside any 1.0.0 copy you have; delete the old folder under <code>tools::R_user_dir("ausparl", "cache")</code> to free 9.5 GB. Changes in the data:
+<ul><li>It adds the last 12 sitting days of 2026 (to 26 November 2026), and uses ParlInfo’s revised proofs for 56 other days of 2026.</li>
+<li>Non-speech rows that name a member (written questions and answers, petitions, notices of motion, incorporated documents and tables) now carry the member’s <code>PHID</code>: 609,313 rows that had none. They are still procedural rows, so <code><a href="../reference/get_speeches.html">get_speeches()</a></code> and <code><a href="../reference/get_speech_turns.html">get_speech_turns()</a></code> return the same rows as before; <code><a href="../reference/get_actions.html">get_actions()</a></code> and the <code>add_*()</code> helpers now link them to the member.</li>
+<li>
+<code><a href="../reference/get_interjections.html">get_interjections()</a></code> (and <code>n_interjections_received</code> in <code><a href="../reference/member_activity.html">member_activity()</a></code> and its kin) targets are always a speech, question, answer or quote; with 1.0.0, 18,087 pointed at a procedural row.</li>
+<li>
+<code><a href="../reference/get_provenance.html">get_provenance()</a></code> fills <code>schema_generation</code> for every sitting day.</li>
+</ul></li>
+<li>The database now has its own Zenodo record on the project’s account (concept <a href="doi:10.5281/zenodo.24906062" class="uri">doi:10.5281/zenodo.24906062</a>). Version 1.0.0 stays at <a href="doi:10.5281/zenodo.24452577" class="uri">doi:10.5281/zenodo.24452577</a> (<a href="https://github.com/Australian-Parliamentary-Speech/ausparl/issues/17" class="external-link">#17</a>).</li>
+<li>The README acknowledges the HASS Digital Research Hub (HDRH), Australian National University, which first built the database.</li>
+<li>
 <code><a href="../reference/db_download.html">db_download()</a></code> downloads the database over several connections at once, 8 by default, set with the new <code>connections</code> argument or <code>options(ausparl.download_connections = )</code>. Zenodo is in Geneva, and far from Europe one connection is limited by the distance rather than by your bandwidth. From Canberra the whole 9.4 GB database took 36 minutes over 8 connections (4.4 MB/s, MD5 check included), against about 5 hours over one connection (0.5 MB/s). The pieces are written into the one partial file, so no extra disk space is needed; a <code>hansard.duckdb.part.ranges</code> file beside it records each piece’s progress, so an interrupted download still resumes. A partial download from an earlier ausparl is finished over one connection. The checksum check, the lock and background downloads are unchanged (<a href="https://github.com/Australian-Parliamentary-Speech/ausparl/issues/15" class="external-link">#15</a>).</li>
 </ul></div>
     <div class="section level2">
