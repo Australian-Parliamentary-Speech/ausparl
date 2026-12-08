@@ -66,9 +66,9 @@ find_member("john howard")
 #>   <chr> <chr>       <chr>  <date>      <chr> <chr>    <date>        <date>      
 #> 1 ZD4   HOWARD, th… Male   1939-07-26  New … house    1974-05-18    2007-11-24  
 find_member("peter", chamber = "house", active_during = 2012)
-#> # A tibble: 1 × 8
-#>   PHID  DisplayName Gender DateOfBirth State chambers first_service last_service
-#>   <chr> <chr>       <chr>  <date>      <chr> <chr>    <date>        <date>      
-#> 1 00AKI DUTTON, th… Male   1970-11-18  Quee… house    2001-11-10    2025-05-03  
+#> # A tibble: 0 × 8
+#> # ℹ 8 variables: PHID <chr>, DisplayName <chr>, Gender <chr>,
+#> #   DateOfBirth <date>, State <chr>, chambers <chr>, first_service <date>,
+#> #   last_service <date>
 db_disconnect()
 ```

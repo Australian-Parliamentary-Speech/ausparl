@@ -157,20 +157,20 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="db_connect.html">db_connect</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_parl_service</span><span class="op">(</span>MemberOrSenator <span class="op">=</span> <span class="st">"Senator"</span>, active_during <span class="op">=</span> <span class="fl">1996</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 51 × 11</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 62 × 11</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    PHID  MemberOrSenator Electorate        DateStart  DateEnd    Description    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1M6   Senator         Victoria          1996-07-01 2002-06-30 Elected to the…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 2L6   Senator         Western Australia 1996-07-01 2002-06-30 Elected to the…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 2M6   Senator         New South Wales   1996-07-01 2002-06-30 Elected to the…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 3I6   Senator         South Australia   1995-11-29 1996-06-30 Chosen by the …</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 3I6   Senator         South Australia   1996-07-01 2002-06-30 Elected to the…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 3L6   Senator         Victoria          1996-04-30 1999-06-30 Appointed by t…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 5F4   Senator         Tasmania          1990-07-01 1996-06-30 Re-elected 1990</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 5F4   Senator         Tasmania          1996-07-01 2002-06-30 Re-elected 1996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 5K4   Senator         New South Wales   1993-07-01 1999-06-30 Re-elected 1993</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 5L6   Senator         South Australia   1996-07-01 1996-07-12 Elected to the…</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 41 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 1K4   Senator         New South Wales   1994-03-08 1996-06-30 Chosen by the …</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 1K4   Senator         New South Wales   1996-07-01 1997-03-07 Elected to the…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 1M6   Senator         Victoria          1996-07-01 2002-06-30 Elected to the…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 2L6   Senator         Western Australia 1996-07-01 2002-06-30 Elected to the…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 2M6   Senator         New South Wales   1996-07-01 2002-06-30 Elected to the…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 3I6   Senator         South Australia   1995-11-29 1996-06-30 Chosen by the …</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 3I6   Senator         South Australia   1996-07-01 2002-06-30 Elected to the…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 3L6   Senator         Victoria          1996-04-30 1999-06-30 Appointed by t…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 5F4   Senator         Tasmania          1990-07-01 1996-06-30 Re-elected 1990</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 5F4   Senator         Tasmania          1996-07-01 2002-06-30 Re-elected 1996</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 52 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: handbook_flag &lt;chr&gt;, DateStart_raw &lt;date&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   DateEnd_raw &lt;date&gt;, electorate_id &lt;int&gt;, DateEnd_status &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="db_disconnect.html">db_disconnect</a></span><span class="op">(</span><span class="op">)</span></span></span>

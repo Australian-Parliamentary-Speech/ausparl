@@ -142,7 +142,7 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_shadow_ministry_records(active_during = 2000)
-#> # A tibble: 105 × 12
+#> # A tibble: 114 × 12
 #>     SMID PHID  Role       Prep  Entity RDateStart RDateEnd   Ministry MDateStart
 #>    <int> <chr> <chr>      <chr> <chr>  <date>     <date>     <chr>    <date>    
 #>  1    35 2L6   Shadow Pa… "rep… "Shad… 1998-10-20 2001-11-25 Beazley… 1996-03-19
@@ -155,7 +155,7 @@ get_shadow_ministry_records(active_during = 2000)
 #>  8    36 3L6   Shadow Ca… ""    ""     1998-10-20 2007-12-03 Crean S… 2001-11-22
 #>  9    37 3L6   Shadow Ca… ""    ""     1998-10-20 2007-12-03 Latham … 2003-12-02
 #> 10    38 3L6   Shadow Ca… ""    ""     1998-10-20 2007-12-03 Beazley… 2005-01-28
-#> # ℹ 95 more rows
+#> # ℹ 104 more rows
 #> # ℹ 3 more variables: MDateEnd <date>, shadow_ministry_record_id <chr>,
 #> #   ministry_party <chr>
 db_disconnect()

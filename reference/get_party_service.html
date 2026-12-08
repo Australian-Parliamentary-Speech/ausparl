@@ -150,7 +150,7 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="db_connect.html">db_connect</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_party_service</span><span class="op">(</span>party_id <span class="op">=</span> <span class="fl">1</span>, active_during <span class="op">=</span> <span class="fu"><a href="in_range.html">in_range</a></span><span class="op">(</span><span class="fl">1990</span>, <span class="fl">1995</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 44 × 7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 52 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    PHID  DateStart  DateEnd    Party       handbook_flag date_uncertain party_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 0E4   1984-12-01 1993-03-13 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
@@ -158,12 +158,12 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 4E4   1983-03-05 1994-03-25 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 4F4   1974-05-18 1993-03-31 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 4I4   1979-06-23 2004-08-31 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 5K4   1989-04-04 2015-02-06 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 5V5   1993-03-13 2013-08-05 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 656   1994-05-10 2011-06-30 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 6J4   1987-07-11 1996-03-02 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 9E4   1977-12-10 1994-02-04 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 34 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 4T4   1990-03-24 2013-09-07 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 5A5   1980-10-18 1998-08-31 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 5K4   1989-04-04 2015-02-06 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 5V5   1993-03-13 2013-08-05 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 656   1994-05-10 2011-06-30 Australian… <span style="color: #BB0000;">NA</span>            FALSE                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 42 more rows</span></span>
 <span class="r-in"><span><span class="fu"><a href="db_disconnect.html">db_disconnect</a></span><span class="op">(</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>

@@ -145,7 +145,7 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="db_connect.html">db_connect</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_committee_members</span><span class="op">(</span>committee_area <span class="op">=</span> <span class="fu"><a href="matches_pattern.html">matches_pattern</a></span><span class="op">(</span><span class="st">"%legislation%"</span><span class="op">)</span>, active_during <span class="op">=</span> <span class="fl">2001</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 53 × 8</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 54 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    PHID  committee_type        committee_area start_date end_date   end_date_raw</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 009D2 Senate Standing       Scrutiny of D… 2000-10-04 2002-07-01 2002-07-01  </span>
@@ -158,7 +158,7 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 2M6   Senate Standing       Scrutiny of D… 1999-03-31 2002-02-11 2002-02-11  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 3I6   Senate Legislative a… Employment, W… 1998-11-24 2002-02-11 2002-02-11  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 3I6   Senate Legislative a… Environment, … 1998-11-24 2001-05-22 2001-05-22  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 43 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 44 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 2 more variables: end_date_status &lt;chr&gt;, committee_member_id &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="db_disconnect.html">db_disconnect</a></span><span class="op">(</span><span class="op">)</span></span></span>
 </code></pre></div>

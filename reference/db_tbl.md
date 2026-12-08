@@ -37,7 +37,7 @@ db_tbl("sittings")
 #> 1 house_1902-10-10  house   1902-10-10             1
 #> 2 house_1990-09-17  house   1990-09-17            36
 #> 3 house_2002-10-15  house   2002-10-15            40
-#> 4 house_2024-02-29  house   2024-02-29            47
+#> 4 house_2026-01-20  house   2026-01-20            48
 #> 5 senate_1918-09-19 senate  1918-09-19             7
 #> 6 senate_1983-05-10 senate  1983-05-10            33
 #> 7 senate_2002-09-17 senate  2002-09-17            40

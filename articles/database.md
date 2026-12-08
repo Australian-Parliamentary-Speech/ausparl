@@ -42,7 +42,7 @@ db_info() |>
 #> # A tibble: 1 × 5
 #>   schema_version built_at            n_sittings n_actions n_members
 #>   <chr>          <dttm>                   <int>     <int>     <int>
-#> 1 7.0.0          2026-11-23 13:40:39          8      1488       303
+#> 1 7.0.1          2026-12-06 09:15:09          8      1461       307
 ```
 
 ## How the tables fit together
@@ -106,7 +106,7 @@ get_sittings()
 #> 1 house_1902-10-10  house   1902-10-10             1
 #> 2 house_1990-09-17  house   1990-09-17            36
 #> 3 house_2002-10-15  house   2002-10-15            40
-#> 4 house_2024-02-29  house   2024-02-29            47
+#> 4 house_2026-01-20  house   2026-01-20            48
 #> 5 senate_1918-09-19 senate  1918-09-19             7
 #> 6 senate_1983-05-10 senate  1983-05-10            33
 #> 7 senate_2002-09-17 senate  2002-09-17            40
@@ -152,12 +152,12 @@ get_actions(columns = "action_type", collect = FALSE) |>
 #> # A tibble: 6 × 2
 #>   action_type                 n
 #>   <chr>                   <dbl>
-#> 1 unresolved_interjection    16
-#> 2 speech                    566
-#> 3 answer                    229
-#> 4 quote                      20
-#> 5 procedural                488
-#> 6 question                  169
+#> 1 unresolved_interjection    26
+#> 2 speech                    606
+#> 3 answer                    233
+#> 4 quote                      19
+#> 5 procedural                417
+#> 6 question                  160
 ```
 
 - `speech`, `question` and `answer`: a member’s own contribution.
@@ -280,11 +280,11 @@ get_actions(columns = "resolution", collect = FALSE) |>
 #> # A tibble: 5 × 2
 #>   resolution     n
 #>   <chr>      <dbl>
-#> 1 resolved     877
-#> 2 collective    15
-#> 3 NA           495
+#> 1 resolved     999
+#> 2 collective    25
+#> 3 NA           326
 #> 4 unknown       17
-#> 5 sentinel      84
+#> 5 sentinel      94
 ```
 
 Presiding-officer turns are left out of
@@ -367,8 +367,8 @@ get_ministry_records(PHID = "ZD4", active_during = 1996, display = TRUE) |>
 #> # A tibble: 2 × 6
 #>   DisplayName                       Role             Prep  Entity RDateStart RDateEnd  
 #>   <chr>                             <chr>            <chr> <chr>  <date>     <date>    
-#> 1 HOWARD, the Hon. John Winston, AC Prime Minister   ""    ""     1996-03-11 2007-12-03
-#> 2 HOWARD, the Hon. John Winston, AC Cabinet Minister ""    ""     1996-03-11 2007-12-03
+#> 1 HOWARD, the Hon. John Winston, AC Cabinet Minister ""    ""     1996-03-11 2007-12-03
+#> 2 HOWARD, the Hon. John Winston, AC Prime Minister   ""    ""     1996-03-11 2007-12-03
 ```
 
 Parties that merged, split or renamed are linked in `party_lineage`, and
@@ -383,13 +383,13 @@ db_tbl("party_lineage") |> collect()
 #>   party_id related_party_id relation       from_date  note                                
 #>      <int>            <int> <chr>          <date>     <chr>                               
 #> 1       11               81 grouped_rename NA         Pauline Hanson's One Nation (11) an…
-#> 2       27               17 grouped_rename 1906-01-01 Free Trade renamed Anti-Socialist; …
+#> 2       27               17 grouped_rename 1906-01-01 Free Trade was renamed Anti-Sociali…
 #> 3        6               65 grouped_rename NA         Nick Xenophon Team renamed Centre A…
 #> 4       14               24 grouped_rename NA         Australian Labor Party (Anti-Commun…
 #> 5       52                4 not_grouped    1945-02-21 Liberal Party of Australia (1944) i…
 #> 6        9               57 not_grouped    2017-04-01 Family First merged into the Austra…
 #> 7       50               24 not_grouped    1962-10-01 Queensland Labor Party became the D…
-#> 8       49               74 not_grouped    NA         Palmer United Party vs United Austr…
+#> 8       49               74 not_grouped    NA         Palmer United Party and United Aust…
 #> 9       37               22 label_only     NA         Victorian Liberal and Country Party…
 ```
 
@@ -490,7 +490,7 @@ get_speeches(from = "1902-10-10", to = "1902-10-10", include_text = FALSE, limit
 #> # A tibble: 1 × 8
 #>   path    sha256 schema_generation parsed_at           input_row_count output_action_count
 #>   <chr>   <chr>  <chr>             <dttm>                        <int>               <int>
-#> 1 ../dat… 5261c… v2.1              2026-11-23 10:31:39             105                 102
+#> 1 hansar… 5261c… v2.1              2026-12-06 06:54:14             105                 102
 #> # ℹ 2 more variables: sitting_id <chr>, source <chr>
 ```
 

@@ -75,12 +75,17 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_schools(secondary_school = matches_pattern("%grammar%"))
-#> # A tibble: 4 × 2
-#>   PHID   secondary_school            
-#>   <chr>  <chr>                       
-#> 1 261393 Newcastle Grammar School    
-#> 2 300120 Canberra Grammar School     
-#> 3 300126 Central Coast Grammar School
-#> 4 I8M    Knox Grammar School         
+#> # A tibble: 9 × 2
+#>   PHID   secondary_school                                          
+#>   <chr>  <chr>                                                     
+#> 1 198084 Katanning Senior High School/Guildford Grammar School     
+#> 2 249764 Rockhampton Girls Grammar School                          
+#> 3 261393 Newcastle Grammar School                                  
+#> 4 265585 Chinchilla State High School and Toowoomba Grammar School 
+#> 5 265979 Trinity Grammar School                                    
+#> 6 299498 Toowoomba Grammar School                                  
+#> 7 300126 Central Coast Grammar School                              
+#> 8 HWO    Cumberland High School, Carlingford & Hills Grammar School
+#> 9 HWQ    Geelong Grammar School                                    
 db_disconnect()
 ```

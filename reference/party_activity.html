@@ -117,7 +117,7 @@ Party lineage is not followed.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="db_connect.html">db_connect</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">party_activity</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 36 × 9</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 37 × 9</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    party_id_at_time party_at_time        parliament_id chamber n_members n_turns</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>                1 Australian Labor Pa…             1 house          10      24</span>
@@ -130,7 +130,7 @@ Party lineage is not followed.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>                4 Liberal Party of Au…            33 senate         11      19</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>               60 National Party of A…            33 senate          2       2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>                1 Australian Labor Pa…            36 house          22      51</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 26 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 27 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3 more variables: n_speeches &lt;dbl&gt;, n_interjections &lt;dbl&gt;, n_words &lt;dbl&gt;</span></span>
 <span class="r-in"><span><span class="fu">party_activity</span><span class="op">(</span>party_id <span class="op">=</span> <span class="fl">1</span>, chamber <span class="op">=</span> <span class="st">"house"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 4 × 9</span></span>
@@ -139,7 +139,7 @@ Party lineage is not followed.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>                1 Australian Labor Par…             1 house          10      24</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>                1 Australian Labor Par…            36 house          22      51</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>                1 Australian Labor Par…            40 house          22      28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>                1 Australian Labor Par…            47 house          37      75</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>                1 Australian Labor Par…            48 house          19      75</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3 more variables: n_speeches &lt;dbl&gt;, n_interjections &lt;dbl&gt;, n_words &lt;dbl&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="db_disconnect.html">db_disconnect</a></span><span class="op">(</span><span class="op">)</span></span></span>
 </code></pre></div>

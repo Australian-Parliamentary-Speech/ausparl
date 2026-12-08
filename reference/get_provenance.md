@@ -107,14 +107,14 @@ get_provenance(source = "csv")
 #> # A tibble: 8 × 8
 #>   path              sha256 schema_generation parsed_at           input_row_count
 #>   <chr>             <chr>  <chr>             <dttm>                        <int>
-#> 1 ../dataset/zenod… 5261c… v2.1              2026-11-23 10:31:39             105
-#> 2 ../dataset/zenod… e997b… legacy-html       2026-11-23 10:51:32             236
-#> 3 ../dataset/zenod… 4d5a0… v2.0              2026-11-23 10:54:42             317
-#> 4 ../dataset/zenod… f8f64… v2.2              2026-11-23 11:01:13             362
-#> 5 ../dataset/zenod… e2f96… v2.1              2026-11-23 11:05:54             110
-#> 6 ../dataset/zenod… c8786… legacy-html       2026-11-23 11:14:48             107
-#> 7 ../dataset/zenod… 35654… v2.0              2026-11-23 11:20:21             328
-#> 8 ../dataset/zenod… a1c65… v2.2              2026-11-23 11:25:21             381
+#> 1 hansard-outputs-… 5261c… v2.1              2026-12-06 06:54:14             105
+#> 2 hansard-outputs-… e997b… legacy-html       2026-12-06 07:16:20             236
+#> 3 hansard-outputs-… 4d5a0… v2.0              2026-12-06 07:19:58             317
+#> 4 hansard-outputs-… 20ac6… v2.2              2026-12-06 07:28:08             338
+#> 5 hansard-outputs-… e2f96… v2.1              2026-12-06 07:32:56             110
+#> 6 hansard-outputs-… c8786… legacy-html       2026-12-06 07:42:54             107
+#> 7 hansard-outputs-… 35654… v2.0              2026-12-06 07:48:58             328
+#> 8 hansard-outputs-… a1c65… v2.2              2026-12-06 07:54:16             381
 #> # ℹ 3 more variables: output_action_count <int>, sitting_id <chr>, source <chr>
 db_disconnect()
 ```

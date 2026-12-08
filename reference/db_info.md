@@ -29,7 +29,7 @@ db_info()
 #> # A tibble: 1 × 8
 #>   schema_version built_at            builder_version path          fts_available
 #>   <chr>          <dttm>              <chr>           <chr>         <lgl>        
-#> 1 7.0.0          2026-11-23 13:40:39 0.0.0.9000      /home/runner… TRUE         
+#> 1 7.0.1          2026-12-06 09:15:09 1.2.0           /home/runner… TRUE         
 #> # ℹ 3 more variables: n_sittings <int>, n_actions <int>, n_members <int>
 db_disconnect()
 ```

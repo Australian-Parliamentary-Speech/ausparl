@@ -117,7 +117,7 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_committee_members(committee_area = matches_pattern("%legislation%"), active_during = 2001)
-#> # A tibble: 53 × 8
+#> # A tibble: 54 × 8
 #>    PHID  committee_type        committee_area start_date end_date   end_date_raw
 #>    <chr> <chr>                 <chr>          <date>     <date>     <date>      
 #>  1 009D2 Senate Standing       Scrutiny of D… 2000-10-04 2002-07-01 2002-07-01  
@@ -130,7 +130,7 @@ get_committee_members(committee_area = matches_pattern("%legislation%"), active_
 #>  8 2M6   Senate Standing       Scrutiny of D… 1999-03-31 2002-02-11 2002-02-11  
 #>  9 3I6   Senate Legislative a… Employment, W… 1998-11-24 2002-02-11 2002-02-11  
 #> 10 3I6   Senate Legislative a… Environment, … 1998-11-24 2001-05-22 2001-05-22  
-#> # ℹ 43 more rows
+#> # ℹ 44 more rows
 #> # ℹ 2 more variables: end_date_status <chr>, committee_member_id <chr>
 db_disconnect()
 ```

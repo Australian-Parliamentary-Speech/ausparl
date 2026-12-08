@@ -173,7 +173,7 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="db_connect.html">db_connect</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_shadow_ministry_records</span><span class="op">(</span>active_during <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 105 × 12</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 114 × 12</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     SMID PHID  Role       Prep  Entity RDateStart RDateEnd   Ministry MDateStart</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>    35 2L6   Shadow Pa… <span style="color: #949494;">"</span>rep… <span style="color: #949494;">"</span>Shad… 1998-10-20 2001-11-25 Beazley… 1996-03-19</span>
@@ -186,7 +186,7 @@ use <code><a href="db_tbl.html">db_tbl()</a></code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>    36 3L6   Shadow Ca… <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1998-10-20 2007-12-03 Crean S… 2001-11-22</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>    37 3L6   Shadow Ca… <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1998-10-20 2007-12-03 Latham … 2003-12-02</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>    38 3L6   Shadow Ca… <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1998-10-20 2007-12-03 Beazley… 2005-01-28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 95 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 104 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3 more variables: MDateEnd &lt;date&gt;, shadow_ministry_record_id &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ministry_party &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="db_disconnect.html">db_disconnect</a></span><span class="op">(</span><span class="op">)</span></span></span>

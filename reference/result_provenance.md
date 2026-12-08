@@ -67,15 +67,15 @@ result_provenance("house_2002-10-15")
 #> # A tibble: 1 × 8
 #>   path              sha256 schema_generation parsed_at           input_row_count
 #>   <chr>             <chr>  <chr>             <dttm>                        <int>
-#> 1 ../dataset/zenod… 4d5a0… v2.0              2026-11-23 10:54:42             317
+#> 1 hansard-outputs-… 4d5a0… v2.0              2026-12-06 07:19:58             317
 #> # ℹ 3 more variables: output_action_count <int>, sitting_id <chr>, source <chr>
 speeches <- get_speeches(from = 2002, to = 2002, include_text = FALSE)
 result_provenance(speeches)
 #> # A tibble: 2 × 8
 #>   path              sha256 schema_generation parsed_at           input_row_count
 #>   <chr>             <chr>  <chr>             <dttm>                        <int>
-#> 1 ../dataset/zenod… 4d5a0… v2.0              2026-11-23 10:54:42             317
-#> 2 ../dataset/zenod… 35654… v2.0              2026-11-23 11:20:21             328
+#> 1 hansard-outputs-… 4d5a0… v2.0              2026-12-06 07:19:58             317
+#> 2 hansard-outputs-… 35654… v2.0              2026-12-06 07:48:58             328
 #> # ℹ 3 more variables: output_action_count <int>, sitting_id <chr>, source <chr>
 db_disconnect()
 ```

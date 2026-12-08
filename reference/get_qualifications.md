@@ -76,18 +76,18 @@ for tables without a getter use
 db_connect(sample = TRUE)
 get_qualifications(Qualification = matches_pattern("%laws%"))
 #> # A tibble: 75 × 2
-#>    PHID   Qualification                                    
-#>    <chr>  <chr>                                            
-#>  1 00AMX  Bachelor of Laws, University of Queensland       
-#>  2 00AN3  Bachelor of Laws, Monash University              
-#>  3 00AOO  Bachelor of Laws Honours, University of Adelaide 
-#>  4 00AOO  Master of Laws, University of Cambridge          
-#>  5 00AOU  Bachelor of Laws Honours, University of Adelaide 
-#>  6 124514 Bachelor of Laws Honours, University of Melbourne
-#>  7 132880 Bachelor of Laws, Australian National University 
-#>  8 240756 Bachelor of Laws Honours, Flinders University    
-#>  9 242515 Bachelor of Laws, Deakin University              
-#> 10 242515 Master of Laws, University of Melbourne          
+#>    PHID   Qualification                                   
+#>    <chr>  <chr>                                           
+#>  1 00AMX  Bachelor of Laws, University of Queensland      
+#>  2 00AN3  Bachelor of Laws, Monash University             
+#>  3 00AOO  Bachelor of Laws Honours, University of Adelaide
+#>  4 00AOO  Master of Laws, University of Cambridge         
+#>  5 00AOU  Bachelor of Laws Honours, University of Adelaide
+#>  6 109556 Bachelor of Laws, University of New South Wales 
+#>  7 159771 Bachelor of Laws, University of Sydney          
+#>  8 159771 Master of Laws, University of Sydney            
+#>  9 240756 Bachelor of Laws Honours, Flinders University   
+#> 10 245759 Bachelor of Laws, University of Queensland      
 #> # ℹ 65 more rows
 db_disconnect()
 ```

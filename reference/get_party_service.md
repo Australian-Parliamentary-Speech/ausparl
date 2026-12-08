@@ -117,7 +117,7 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_party_service(party_id = 1, active_during = in_range(1990, 1995))
-#> # A tibble: 44 × 7
+#> # A tibble: 52 × 7
 #>    PHID  DateStart  DateEnd    Party       handbook_flag date_uncertain party_id
 #>    <chr> <date>     <date>     <chr>       <chr>         <lgl>             <int>
 #>  1 0E4   1984-12-01 1993-03-13 Australian… NA            FALSE                 1
@@ -125,11 +125,11 @@ get_party_service(party_id = 1, active_during = in_range(1990, 1995))
 #>  3 4E4   1983-03-05 1994-03-25 Australian… NA            FALSE                 1
 #>  4 4F4   1974-05-18 1993-03-31 Australian… NA            FALSE                 1
 #>  5 4I4   1979-06-23 2004-08-31 Australian… NA            FALSE                 1
-#>  6 5K4   1989-04-04 2015-02-06 Australian… NA            FALSE                 1
-#>  7 5V5   1993-03-13 2013-08-05 Australian… NA            FALSE                 1
-#>  8 656   1994-05-10 2011-06-30 Australian… NA            FALSE                 1
-#>  9 6J4   1987-07-11 1996-03-02 Australian… NA            FALSE                 1
-#> 10 9E4   1977-12-10 1994-02-04 Australian… NA            FALSE                 1
-#> # ℹ 34 more rows
+#>  6 4T4   1990-03-24 2013-09-07 Australian… NA            FALSE                 1
+#>  7 5A5   1980-10-18 1998-08-31 Australian… NA            FALSE                 1
+#>  8 5K4   1989-04-04 2015-02-06 Australian… NA            FALSE                 1
+#>  9 5V5   1993-03-13 2013-08-05 Australian… NA            FALSE                 1
+#> 10 656   1994-05-10 2011-06-30 Australian… NA            FALSE                 1
+#> # ℹ 42 more rows
 db_disconnect()
 ```

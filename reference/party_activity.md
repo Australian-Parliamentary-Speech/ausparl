@@ -88,7 +88,7 @@ followed.
 ``` r
 db_connect(sample = TRUE)
 party_activity()
-#> # A tibble: 36 × 9
+#> # A tibble: 37 × 9
 #>    party_id_at_time party_at_time        parliament_id chamber n_members n_turns
 #>               <int> <chr>                        <int> <chr>       <dbl>   <dbl>
 #>  1                1 Australian Labor Pa…             1 house          10      24
@@ -101,7 +101,7 @@ party_activity()
 #>  8                4 Liberal Party of Au…            33 senate         11      19
 #>  9               60 National Party of A…            33 senate          2       2
 #> 10                1 Australian Labor Pa…            36 house          22      51
-#> # ℹ 26 more rows
+#> # ℹ 27 more rows
 #> # ℹ 3 more variables: n_speeches <dbl>, n_interjections <dbl>, n_words <dbl>
 party_activity(party_id = 1, chamber = "house")
 #> # A tibble: 4 × 9
@@ -110,7 +110,7 @@ party_activity(party_id = 1, chamber = "house")
 #> 1                1 Australian Labor Par…             1 house          10      24
 #> 2                1 Australian Labor Par…            36 house          22      51
 #> 3                1 Australian Labor Par…            40 house          22      28
-#> 4                1 Australian Labor Par…            47 house          37      75
+#> 4                1 Australian Labor Par…            48 house          19      75
 #> # ℹ 3 more variables: n_speeches <dbl>, n_interjections <dbl>, n_words <dbl>
 db_disconnect()
 ```

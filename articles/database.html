@@ -102,7 +102,7 @@ methods, so that others can reproduce your numbers.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">#&gt;   schema_version built_at            n_sittings n_actions n_members</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 7.0.0          2026-11-23 <span style="color: #949494;">13:40:39</span>          8      <span style="text-decoration: underline;">1</span>488       303</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 7.0.1          2026-12-06 <span style="color: #949494;">09:15:09</span>          8      <span style="text-decoration: underline;">1</span>461       307</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="how-the-tables-fit-together">How the tables fit together<a class="anchor" aria-label="anchor" href="#how-the-tables-fit-together"></a>
@@ -219,7 +219,7 @@ date.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> house_1902-10-10  house   1902-10-10             1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> house_1990-09-17  house   1990-09-17            36</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> house_2002-10-15  house   2002-10-15            40</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> house_2024-02-29  house   2024-02-29            47</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> house_2026-01-20  house   2026-01-20            48</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> senate_1918-09-19 senate  1918-09-19             7</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> senate_1983-05-10 senate  1983-05-10            33</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> senate_2002-09-17 senate  2002-09-17            40</span></span>
@@ -260,12 +260,12 @@ with its text in <code>content</code>. Each action has one
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 2</span></span></span>
 <span><span class="co">#&gt;   action_type                 n</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> unresolved_interjection    16</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> speech                    566</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> answer                    229</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> quote                      20</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> procedural                488</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> question                  169</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> unresolved_interjection    26</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> speech                    606</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> answer                    233</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> quote                      19</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> procedural                417</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> question                  160</span></span></code></pre></div>
 <ul>
 <li>
 <code>speech</code>, <code>question</code> and <code>answer</code>:
@@ -427,11 +427,11 @@ chair</td>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 5 × 2</span></span></span>
 <span><span class="co">#&gt;   resolution     n</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> resolved     877</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> collective    15</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> <span style="color: #BB0000;">NA</span>           495</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> resolved     999</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> collective    25</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> <span style="color: #BB0000;">NA</span>           326</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> unknown       17</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> sentinel      84</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> sentinel      94</span></span></code></pre></div>
 <p>Presiding-officer turns are left out of <code><a href="../reference/get_speeches.html">get_speeches()</a></code>
 unless <code>include_presiding = TRUE</code>, and a <code>member</code>
 filter keeps only resolved turns.</p>
@@ -561,8 +561,8 @@ overlapping a year, a date or an <code><a href="../reference/in_range.html">in_r
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 6</span></span></span>
 <span><span class="co">#&gt;   DisplayName                       Role             Prep  Entity RDateStart RDateEnd  </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> HOWARD, the Hon. John Winston, AC Prime Minister   <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1996-03-11 2007-12-03</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> HOWARD, the Hon. John Winston, AC Cabinet Minister <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1996-03-11 2007-12-03</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> HOWARD, the Hon. John Winston, AC Cabinet Minister <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1996-03-11 2007-12-03</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> HOWARD, the Hon. John Winston, AC Prime Minister   <span style="color: #949494;">""</span>    <span style="color: #949494;">""</span>     1996-03-11 2007-12-03</span></span></code></pre></div>
 <p>Parties that merged, split or renamed are linked in
 <code>party_lineage</code>, and the spellings of party names found in
 the transcripts are mapped to <code>party_id</code> in
@@ -574,13 +574,13 @@ the transcripts are mapped to <code>party_id</code> in
 <span><span class="co">#&gt;   party_id related_party_id relation       from_date  note                                </span></span>
 <span><span class="co">#&gt;      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                               </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>       11               81 grouped_rename <span style="color: #BB0000;">NA</span>         Pauline Hanson's One Nation (11) an…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>       27               17 grouped_rename 1906-01-01 Free Trade renamed Anti-Socialist; …</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>       27               17 grouped_rename 1906-01-01 Free Trade was renamed Anti-Sociali…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>        6               65 grouped_rename <span style="color: #BB0000;">NA</span>         Nick Xenophon Team renamed Centre A…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>       14               24 grouped_rename <span style="color: #BB0000;">NA</span>         Australian Labor Party (Anti-Commun…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>       52                4 not_grouped    1945-02-21 Liberal Party of Australia (1944) i…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>        9               57 not_grouped    2017-04-01 Family First merged into the Austra…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span>       50               24 not_grouped    1962-10-01 Queensland Labor Party became the D…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span>       49               74 not_grouped    <span style="color: #BB0000;">NA</span>         Palmer United Party vs United Austr…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span>       49               74 not_grouped    <span style="color: #BB0000;">NA</span>         Palmer United Party and United Aust…</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">9</span>       37               22 label_only     <span style="color: #BB0000;">NA</span>         Victorian Liberal and Country Party…</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -779,7 +779,7 @@ read it. <code><a href="../reference/result_provenance.html">result_provenance()
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 8</span></span></span>
 <span><span class="co">#&gt;   path    sha256 schema_generation parsed_at           input_row_count output_action_count</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>                        <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> ../dat… 5261c… v2.1              2026-11-23 <span style="color: #949494;">10:31:39</span>             105                 102</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> hansar… 5261c… v2.1              2026-12-06 <span style="color: #949494;">06:54:14</span>             105                 102</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 more variables: sitting_id &lt;chr&gt;, source &lt;chr&gt;</span></span></span></code></pre></div>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/db_disconnect.html">db_disconnect</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>

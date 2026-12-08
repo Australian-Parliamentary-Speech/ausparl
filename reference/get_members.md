@@ -108,20 +108,20 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_members(Gender = "Female", StateAbbrev = c("Vic", "Tas"))
-#> # A tibble: 27 × 8
+#> # A tibble: 23 × 8
 #>    PHID   DisplayName           Gender DateOfBirth State StateAbbrev SenateState
 #>    <chr>  <chr>                 <chr>  <date>      <chr> <chr>       <chr>      
 #>  1 009CW  CORCORAN, Ann Kathle… Female 1951-09-21  Vict… Vic         ""         
 #>  2 00AMR  KING, the Hon. Cathe… Female 1966-06-02  Vict… Vic         ""         
-#>  3 124514 McKENZIE, Zoe Anne    Female 1972-10-02  Vict… Vic         ""         
+#>  3 11788  ALDRED, Mary          Female 1983-03-09  Vict… Vic         ""         
 #>  4 1M6    ALLISON, Lynette (Ly… Female 1946-10-21  Vict… Vic         "Victoria" 
 #>  5 231199 URQUHART, Anne Eliza… Female 1957-10-18  Tasm… Tas         "Tasmania" 
 #>  6 249710 CHESTERS, Lisa Marie  Female 1980-02-11  Vict… Vic         ""         
 #>  7 250026 LAMBIE, Jacquiline (… Female 1971-02-26  Tasm… Tas         "Tasmania" 
 #>  8 252157 WALSH, the Hon. Dr J… Female 1971-05-16  Vict… Vic         "Victoria" 
-#>  9 263547 COKER, Elizabeth (Li… Female 1962-06-11  Vict… Vic         ""         
-#> 10 264449 CHANDLER, Claire      Female 1990-06-01  Tasm… Tas         "Tasmania" 
-#> # ℹ 17 more rows
+#>  9 264449 CHANDLER, Claire      Female 1990-06-01  Tasm… Tas         "Tasmania" 
+#> 10 282335 HAINES, Dr Helen Mary Female 1961-09-21  Vict… Vic         ""         
+#> # ℹ 13 more rows
 #> # ℹ 1 more variable: DateOfBirth_raw <date>
 db_disconnect()
 ```

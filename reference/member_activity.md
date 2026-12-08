@@ -107,20 +107,20 @@ speakers (see
 ``` r
 db_connect(sample = TRUE)
 member_activity()
-#> # A tibble: 311 × 10
+#> # A tibble: 299 × 10
 #>    PHID  parliament_id chamber n_turns n_speeches n_questions n_answers
 #>    <chr>         <int> <chr>     <dbl>      <dbl>       <dbl>     <dbl>
 #>  1 009CW            40 house         1          1           0         0
 #>  2 009D2            40 senate        2          2           0         0
 #>  3 009MD             1 house        13         13           0        12
-#>  4 00AKI            47 house         8          7           5         0
-#>  5 00AMN            47 house         1          1           1         0
-#>  6 00AMR            40 house         1          1           0         0
-#>  7 00AMR            47 house         1          1           0         1
-#>  8 00AMX            40 house         1          1           0         0
-#>  9 00AN2            40 house         1          1           1         0
-#> 10 00AN3            40 house         1          1           0         0
-#> # ℹ 301 more rows
+#>  4 00AMN            48 house        15         10           4         0
+#>  5 00AMR            40 house         1          1           0         0
+#>  6 00AMR            48 house         1          0           0         0
+#>  7 00AMX            40 house         1          1           0         0
+#>  8 00AN2            40 house         1          1           1         0
+#>  9 00AN3            40 house         1          1           0         0
+#> 10 00AN4            40 house         1          1           1         0
+#> # ℹ 289 more rows
 #> # ℹ 3 more variables: n_interjections_made <dbl>,
 #> #   n_interjections_received <dbl>, n_words <dbl>
 member_activity(PHID = "ZD4", columns = c("parliament_id", "n_speeches", "n_words"))

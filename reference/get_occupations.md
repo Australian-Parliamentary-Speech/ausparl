@@ -75,7 +75,7 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_occupations(Occupation = matches_pattern("%barrister%"))
-#> # A tibble: 54 × 2
+#> # A tibble: 58 × 2
 #>    PHID   Occupation                                
 #>    <chr>  <chr>                                     
 #>  1 009MD  Barrister                                 
@@ -85,9 +85,9 @@ get_occupations(Occupation = matches_pattern("%barrister%"))
 #>  5 00AON  Barrister                                 
 #>  6 00AOU  Barrister and solicitor from 1996 to 1999.
 #>  7 00AOU  Barrister                                 
-#>  8 240756 Barrister and solicitor from 2000 to 2013.
-#>  9 240756 Barrister                                 
-#> 10 261393 Barrister from 2003 to 2011.              
-#> # ℹ 44 more rows
+#>  8 175696 Barrister from 2008 to 2019               
+#>  9 175696 Barrister                                 
+#> 10 240756 Barrister and solicitor from 2000 to 2013.
+#> # ℹ 48 more rows
 db_disconnect()
 ```

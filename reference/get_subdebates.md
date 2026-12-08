@@ -89,16 +89,8 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_subdebates(title = matches_pattern("%immigration%"))
-#> # A tibble: 8 × 5
-#>   subdebate_id             debate_id   title subdebate_order parent_subdebate_id
-#>   <chr>                    <chr>       <chr>           <int> <chr>              
-#> 1 house_2024-02-29_D11_S16 house_2024… Mini…              16 NA                 
-#> 2 house_2024-02-29_D11_S18 house_2024… Mini…              18 NA                 
-#> 3 house_2024-02-29_D9_S3   house_2024… Immi…               3 NA                 
-#> 4 house_2024-02-29_D9_S5   house_2024… Immi…               5 NA                 
-#> 5 house_2024-02-29_D11_S4  house_2024… Immi…               4 NA                 
-#> 6 house_2024-02-29_D11_S6  house_2024… Immi…               6 NA                 
-#> 7 house_2024-02-29_D11_S8  house_2024… Immi…               8 NA                 
-#> 8 house_2024-02-29_D11_S12 house_2024… Immi…              12 NA                 
+#> # A tibble: 0 × 5
+#> # ℹ 5 variables: subdebate_id <chr>, debate_id <chr>, title <chr>,
+#> #   subdebate_order <int>, parent_subdebate_id <chr>
 db_disconnect()
 ```

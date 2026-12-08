@@ -127,13 +127,16 @@ for tables without a getter use
 ``` r
 db_connect(sample = TRUE)
 get_ministry_records(Role = matches_pattern("%treasurer%"), active_during = 2000)
-#> # A tibble: 4 × 9
-#>   ministry_number PHID  Role      Prep  Entity RDateStart RDateEnd  
-#>             <int> <chr> <chr>     <chr> <chr>  <date>     <date>    
-#> 1              61 CT4   Treasurer ""    ""     1996-03-11 2007-12-03
-#> 2              62 CT4   Treasurer ""    ""     1996-03-11 2007-12-03
-#> 3              63 CT4   Treasurer ""    ""     1996-03-11 2007-12-03
-#> 4              64 CT4   Treasurer ""    ""     1996-03-11 2007-12-03
+#> # A tibble: 7 × 9
+#>   ministry_number PHID  Role                Prep  Entity RDateStart RDateEnd  
+#>             <int> <chr> <chr>               <chr> <chr>  <date>     <date>    
+#> 1              61 CT4   Treasurer           ""    ""     1996-03-11 2007-12-03
+#> 2              62 CT4   Treasurer           ""    ""     1996-03-11 2007-12-03
+#> 3              63 CT4   Treasurer           ""    ""     1996-03-11 2007-12-03
+#> 4              64 CT4   Treasurer           ""    ""     1996-03-11 2007-12-03
+#> 5              61 WW4   Assistant Treasurer ""    ""     1996-10-14 2001-11-26
+#> 6              62 WW4   Assistant Treasurer ""    ""     1996-10-14 2001-11-26
+#> 7              63 WW4   Assistant Treasurer ""    ""     1996-10-14 2001-11-26
 #> # ℹ 2 more variables: ministry_record_id <chr>, ministry_party <chr>
 db_disconnect()
 ```

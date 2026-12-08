@@ -91,20 +91,20 @@ parliament_summary()
 #> # A tibble: 8 × 6
 #>   parliament_id chamber n_sitting_days n_members n_turns mean_words_per_speech
 #>           <int> <chr>            <dbl>     <dbl>   <dbl>                 <dbl>
-#> 1             1 house                1        22      85                  77.4
+#> 1             1 house                1        24      85                  77.4
 #> 2             7 senate               1        14      51                 139. 
-#> 3            33 senate               1        30      74                 143. 
-#> 4            36 house                1        51     114                 699. 
-#> 5            40 house                1        62     102                 711. 
-#> 6            40 senate               1        53     150                 474. 
+#> 3            33 senate               1        33      74                 143. 
+#> 4            36 house                1        58     114                 699. 
+#> 5            40 house                1        64     102                 711. 
+#> 6            40 senate               1        58     150                 474. 
 #> 7            46 senate               1        44     246                 304. 
-#> 8            47 house                1        67     158                 269. 
+#> 8            48 house                1        54     203                 282. 
 parliament_summary(parliament_id = in_range(30, 48), chamber = "senate")
 #> # A tibble: 3 × 6
 #>   parliament_id chamber n_sitting_days n_members n_turns mean_words_per_speech
 #>           <int> <chr>            <dbl>     <dbl>   <dbl>                 <dbl>
-#> 1            33 senate               1        30      74                  143.
-#> 2            40 senate               1        53     150                  474.
+#> 1            33 senate               1        33      74                  143.
+#> 2            40 senate               1        58     150                  474.
 #> 3            46 senate               1        44     246                  304.
 db_disconnect()
 ```
