@@ -9,7 +9,12 @@ only once its MD5 checksum matches the one Zenodo lists.
 ## Usage
 
 ``` r
-db_download(force = FALSE, dir = NULL, background = FALSE)
+db_download(
+  force = FALSE,
+  dir = NULL,
+  background = FALSE,
+  connections = getOption("ausparl.download_connections", 8L)
+)
 ```
 
 ## Arguments
@@ -30,6 +35,11 @@ db_download(force = FALSE, dir = NULL, background = FALSE)
   job, or a separate R process) and return straight away. See the
   section "In the background".
 
+- connections:
+
+  The number of connections to download over at once, from 1 to 32. The
+  default is 8, or `getOption("ausparl.download_connections")` when set.
+
 ## Value
 
 The path of the installed database file, invisibly. With
@@ -37,6 +47,16 @@ The path of the installed database file, invisibly. With
 the download finishes.
 
 ## Details
+
+**Several connections at once.** Zenodo is in Geneva, and far from
+Europe one connection is limited by the distance rather than by your
+bandwidth. `db_download()` therefore fetches the file as several pieces
+at once, over 8 connections by default (`connections`). From Canberra
+the whole database took 36 minutes this way (4.4 MB/s), against about 5
+hours over one connection (0.5 MB/s). The pieces are written into one
+file, so no extra disk space is needed, and an interrupted download
+still resumes. If your network limits connections, use fewer;
+`connections = 1` downloads as earlier versions did.
 
 **Where it goes.** By default the database is installed in the ausparl
 user data directory (`tools::R_user_dir("ausparl", "data")`; set the

@@ -37,6 +37,11 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="ausparl-development-version">ausparl (development version)<a class="anchor" aria-label="anchor" href="#ausparl-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/db_download.html">db_download()</a></code> downloads the database over several connections at once, 8 by default, set with the new <code>connections</code> argument or <code>options(ausparl.download_connections = )</code>. Zenodo is in Geneva, and far from Europe one connection is limited by the distance rather than by your bandwidth. From Canberra the whole 9.4 GB database took 36 minutes over 8 connections (4.4 MB/s, MD5 check included), against about 5 hours over one connection (0.5 MB/s). The pieces are written into the one partial file, so no extra disk space is needed; a <code>hansard.duckdb.part.ranges</code> file beside it records each piece’s progress, so an interrupted download still resumes. A partial download from an earlier ausparl is finished over one connection. The checksum check, the lock and background downloads are unchanged (<a href="https://github.com/Australian-Parliamentary-Speech/ausparl/issues/15" class="external-link">#15</a>).</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.4" id="ausparl-014">ausparl 0.1.4<a class="anchor" aria-label="anchor" href="#ausparl-014"></a></h2>
 <ul><li>The database version is now named as on its Zenodo record: <code>1.0.0</code>. It is the same database (same file and checksum) that earlier releases pinned under a longer label. <code><a href="../reference/db_download.html">db_download()</a></code> and <code><a href="../reference/db_connect.html">db_connect()</a></code> recognise a copy you downloaded with an earlier release by its checksum, and move it under the new name instead of downloading it again. A copy downloaded with <code>db_download(dir = )</code> is relabelled in place.</li>
 <li>DESCRIPTION records the database file’s MD5 checksum (<code>Config/ausparl/data_md5</code>), so that check needs no network.</li>
