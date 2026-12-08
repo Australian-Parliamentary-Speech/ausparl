@@ -31,6 +31,9 @@ identifiers:
     value: 10.5281/zenodo.24491241
     description: All versions of ausparl (resolves to the latest)
   - type: doi
+    value: 10.5281/zenodo.24959145
+    description: ausparl 0.2.0
+  - type: doi
     value: 10.5281/zenodo.24704323
     description: ausparl 0.1.4
   - type: doi
