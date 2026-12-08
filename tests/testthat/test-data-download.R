@@ -184,9 +184,9 @@ test_that("T-4.12 D7: the download message names the package and data versions a
   expect_match(msgs, "record 123", fixed = TRUE)
 })
 
-test_that("D8: the pin names a semantic data version and the file's md5", {
+test_that("D8: the pin names a data version (as on Zenodo: 1.22, or 1.0.0) and the file's md5", {
   pin <- pinned_release()
-  expect_match(pin$data_version, "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+  expect_match(pin$data_version, "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$")
   expect_match(pin$md5, "^[0-9a-f]{32}$")
   expect_identical(pin$version, as.character(utils::packageVersion("ausparl")))
 })

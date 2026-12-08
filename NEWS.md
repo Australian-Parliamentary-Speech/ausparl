@@ -1,5 +1,23 @@
-# ausparl (development version)
+# ausparl 0.2.0
 
+* ausparl now uses database version 1.22 (doi:10.5281/zenodo.24906063), built from Hansard
+  CSV 1.22 with ausparlbuild 1.2.0 (schema 7.0.1). `db_download()` installs it beside any
+  1.0.0 copy you have; delete the old folder under `tools::R_user_dir("ausparl", "cache")` to
+  free 9.5 GB. Changes in the data:
+  - It adds the last 12 sitting days of 2026 (to 26 November 2026), and uses ParlInfo's
+    revised proofs for 56 other days of 2026.
+  - Non-speech rows that name a member (written questions and answers, petitions, notices of
+    motion, incorporated documents and tables) now carry the member's `PHID`: 609,313 rows
+    that had none. They are still procedural rows, so `get_speeches()` and
+    `get_speech_turns()` return the same rows as before; `get_actions()` and the `add_*()`
+    helpers now link them to the member.
+  - `get_interjections()` (and `n_interjections_received` in `member_activity()` and its kin) targets are always a speech, question, answer or quote; with 1.0.0,
+    18,087 pointed at a procedural row.
+  - `get_provenance()` fills `schema_generation` for every sitting day.
+* The database now has its own Zenodo record on the project's account
+  (concept doi:10.5281/zenodo.24906062). Version 1.0.0 stays at doi:10.5281/zenodo.24452577 (#17).
+* The README acknowledges the HASS Digital Research Hub (HDRH), Australian National University,
+  which first built the database.
 * `db_download()` downloads the database over several connections at once, 8 by default, set
   with the new `connections` argument or `options(ausparl.download_connections = )`. Zenodo is
   in Geneva, and far from Europe one connection is limited by the distance rather than by your

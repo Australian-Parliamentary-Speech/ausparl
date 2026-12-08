@@ -4,6 +4,10 @@
 
 Query the Australian Hansard database from R.
 
+> **Acknowledgement.** The Australian Hansard Database that ausparl reads was first built by the
+> [HASS Digital Research Hub (HDRH)](https://hdrh.anu.edu.au), Australian National University.
+> We gratefully acknowledge the Hub's work and support.
+
 ## Overview
 
 ausparl gives basic, reproducible access to the Australian Parliamentary Hansard, the record
@@ -165,6 +169,7 @@ version.
 
 | ausparl | Package DOI | Database version | Database DOI |
 |---|---|---|---|
+| 0.2.0 | to be added on release | 1.22 | [10.5281/zenodo.24906063](https://doi.org/10.5281/zenodo.24906063) |
 | 0.1.4 | [10.5281/zenodo.24704323](https://doi.org/10.5281/zenodo.24704323) | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
 | 0.1.3 | [10.5281/zenodo.24515972](https://doi.org/10.5281/zenodo.24515972) | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
 | 0.1.2 | [10.5281/zenodo.24493556](https://doi.org/10.5281/zenodo.24493556) | 1.0.0 | [10.5281/zenodo.24452577](https://doi.org/10.5281/zenodo.24452577) |
@@ -185,9 +190,9 @@ If you use ausparl, please cite the version you used, and the database version i
 For this release:
 
 > Leslie, P., Taflaga, M., Benoit, K., Alexander, R., Dowding, K. and Zhu, G. (2026).
-> ausparl: Query the Australian Parliamentary Hansard Database. R package version 0.1.4.
-> <https://doi.org/10.5281/zenodo.24704323>. Using Hansard database version 1.0.0
-> (<https://doi.org/10.5281/zenodo.24452577>).
+> ausparl: Query the Australian Parliamentary Hansard Database. R package version 0.2.0.
+> <https://doi.org/10.5281/zenodo.24491241>. Using Hansard database version 1.22
+> (<https://doi.org/10.5281/zenodo.24906063>).
 
 In R, `citation("ausparl")` gives the same citation for the version you have installed, with
 a BibTeX entry (`toBibtex(citation("ausparl"))`). GitHub's *Cite this repository* button,
