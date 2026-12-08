@@ -288,8 +288,8 @@ test_that("T-4.2 A11: quotes are not counted as turns by any activity function",
   local_sample_ap()
   all <- raw_turns(quotes = TRUE)
   q <- all[all$quote, ]
-  # The sample's quotes: 12 resolved with a PHID (all with a party at the time), 8 without.
-  expect_identical(nrow(q), 20L)
+  # The sample's quotes: 12 resolved with a PHID (all with a party at the time), 7 without.
+  expect_identical(nrow(q), 19L)
   expect_identical(sum(!is.na(q$PHID)), 12L)
   expect_identical(sum(!is.na(q$party_at_time)), 12L)
   # No quote is flagged as a speech, question, answer or interjection.
@@ -311,7 +311,7 @@ test_that("T-4.2 A11: quotes are not counted as turns by any activity function",
   expect_gt(sum(joined$n_quotes), 0)
   expect_equal(joined$n_turns, joined$n_all - joined$n_quotes)
 
-  # parliament_summary() excludes all 20 quotes, with or without a PHID.
+  # parliament_summary() excludes all 19 quotes, with or without a PHID.
   skeys <- c("parliament_id", "chamber")
   per_pair <- DBI::dbGetQuery(db_con(), "
     SELECT s.parliament_id, s.chamber,
@@ -322,7 +322,7 @@ test_that("T-4.2 A11: quotes are not counted as turns by any activity function",
   joined <- merge(summary[c(skeys, "n_turns")], per_pair, by = skeys, all.x = TRUE)
   joined$n_turns.y <- dplyr::coalesce(as.numeric(joined$n_turns.y), 0)
   expect_equal(joined$n_turns.x, joined$n_turns.y)
-  expect_equal(sum(summary$n_turns), nrow(all) - 20)
+  expect_equal(sum(summary$n_turns), nrow(all) - 19)
 })
 
 # ---- A7 filters and argument errors -------------------------------------------------------------

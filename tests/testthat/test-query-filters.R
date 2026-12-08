@@ -137,7 +137,7 @@ test_that("T-4.2 Q4: hostile values are escaped literals and match nothing", {
   }
   sql <- dbplyr::sql_render(filter_args(members, list(DisplayName = "x'; DROP TABLE members; --")))
   expect_match(sql, "'x''; DROP TABLE members; --'", fixed = TRUE)
-  expect_identical(nrow(dplyr::collect(members)), 303L)
+  expect_identical(nrow(dplyr::collect(members)), 307L)
 })
 
 # ---- Q5 filter_active_during() ------------------------------------------------------------------

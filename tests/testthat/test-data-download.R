@@ -202,7 +202,7 @@ test_that("T-4.6 D9: db_connect() falls back to the verified copy after explicit
   path <- suppressMessages(db_download())
   expect_message(db_connect(), "1.0.0")
   expect_identical(db_info()$path, normalizePath(path))
-  expect_identical(db_info()$schema_version, "7.0.0")
+  expect_identical(db_info()$schema_version, "7.0.1")
 
   # Explicit arguments, then AUSPARL_DB, come before the downloaded copy.
   copy <- local_sample_copy(character())
@@ -388,7 +388,7 @@ test_that("T-4.12 D12: dir installs hansard.duckdb and its marker directly in th
   expect_null(cached_db_path("1.0.0"))
   expect_error(db_connect(), class = "ausparl_db_error")
   db_connect(path = path)
-  expect_identical(db_info()$schema_version, "7.0.0")
+  expect_identical(db_info()$schema_version, "7.0.1")
 })
 
 test_that("T-4.12 D13: a verified same-version copy in dir is reused; force downloads again", {

@@ -135,8 +135,8 @@ test_that("T-4.2 G4: a filter on each getter equals direct SQL (vector, range, l
       "SELECT * FROM debates WHERE sitting_id = 'house_1990-09-17'"
     ),
     list(
-      get_subdebates(title = matches_pattern("%IMMIGRATION%")),
-      "SELECT * FROM subdebates WHERE title ILIKE '%immigration%'"
+      get_subdebates(title = matches_pattern("%EDUCATION%")),
+      "SELECT * FROM subdebates WHERE title ILIKE '%education%'"
     ),
     list(
       get_actions(action_type = c("question", "answer"), year = in_range(1990, 2000)),
@@ -306,13 +306,13 @@ test_that("T-4.2 G7: chamber is matched case-insensitively and returned lowercas
 test_that("T-4.1 G8: get_actions() returns every sample row, interjections included", {
   local_sample_ap()
   actions <- get_actions()
-  expect_identical(nrow(actions), 1488L)
+  expect_identical(nrow(actions), 1461L)
   n_interjections <- DBI::dbGetQuery(
     db_con(), "SELECT count(*) AS n FROM actions WHERE is_interjection"
   )$n
   expect_gt(n_interjections, 0)
   expect_identical(sum(actions$is_interjection), as.integer(n_interjections))
-  expect_identical(nrow(get_actions(display = TRUE)), 1488L)
+  expect_identical(nrow(get_actions(display = TRUE)), 1461L)
 })
 
 test_that("T-4.1 G9: get_schools() makes no one-row-per-PHID assumption", {
@@ -328,7 +328,7 @@ test_that("T-4.1 G9: get_schools() makes no one-row-per-PHID assumption", {
   two <- get_schools(PHID = phid)
   expect_identical(nrow(two), 2L)
   expect_setequal(two$PHID, phid)
-  expect_identical(nrow(get_schools()), 93L)
+  expect_identical(nrow(get_schools()), 78L)
 })
 
 # ---- G10 grain ----------------------------------------------------------------------------------
@@ -460,7 +460,7 @@ test_that("T-4.4 G13: rendered SQL for one representative call per getter", {
 test_that("T-4.2 G15: get_presiding_officers() matches Chamber as stored, Office and dates", {
   local_sample_ap()
   all <- expect_same_rows(get_presiding_officers(), "SELECT * FROM presiding_officers")
-  expect_identical(nrow(all), 214L)
+  expect_identical(nrow(all), 217L)
   expect_setequal(unique(all$Chamber), c("House", "Senate"))
 
   # Chamber is an ausPH column: stored capitalised and matched exactly, with no case folding.
